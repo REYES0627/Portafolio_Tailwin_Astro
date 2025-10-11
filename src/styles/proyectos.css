@@ -1,0 +1,377 @@
+/* ============================================
+   ESTILOS DE LA PÁGINA PROYECTOS
+   ============================================
+   Archivo: src/styles/proyectos.css
+   Descripción: Estilos con efectos avanzados
+   ============================================ */
+
+@import "tailwindcss";
+
+/* ============================================
+   CONFIGURACIÓN DE THEME - TEXT SHADOWS
+   ============================================ */
+@theme {
+  /* Sombras de texto para los títulos de proyectos */
+  --text-shadow-glow-emerald: 0 0 10px rgb(16 185 129 / 0.8), 0 0 20px rgb(16 185 129 / 0.6), 0 0 30px rgb(16 185 129 / 0.4);
+  --text-shadow-glow-cyan: 0 0 10px rgb(6 182 212 / 0.8), 0 0 20px rgb(6 182 212 / 0.6), 0 0 30px rgb(6 182 212 / 0.4);
+  --text-shadow-glow-purple: 0 0 10px rgb(168 85 247 / 0.8), 0 0 20px rgb(168 85 247 / 0.6), 0 0 30px rgb(168 85 247 / 0.4);
+}
+
+/* ============================================
+   ESTRUCTURA PRINCIPAL - PROYECTOS
+   ============================================ */
+#proyectos {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* Título principal */
+#proyectos h2 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #00f7ff;
+  text-shadow: 
+    0 0 8px #00f7ff,
+    0 0 15px #00f7ff,
+    0 0 25px rgba(0, 247, 255, 0.5);
+}
+
+/* ============================================
+   GRID DE PROYECTOS
+   ============================================ */
+.proyectos-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+/* ============================================
+   TARJETAS DE PROYECTOS
+   ============================================ */
+.proyecto-card {
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+  /* El border lo maneja Tailwind: border-4 border-[color]-400 */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 480px;
+  position: relative;
+  
+  /* Transiciones suaves */
+  transition: 
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.4s ease;
+}
+
+/* Efecto hover en la tarjeta completa */
+.proyecto-card:hover {
+  transform: translateY(-15px) scale(1.03);
+  /* Las sombras las maneja Tailwind con hover:shadow-[color]-500/60 */
+}
+
+/* Efecto de resplandor adicional al hacer hover */
+.proyecto-card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, 
+    transparent 0%, 
+    currentColor 50%, 
+    transparent 100%);
+  border-radius: inherit;
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.4s ease;
+  animation: borderGlow 3s linear infinite;
+}
+
+.proyecto-card:hover::before {
+  opacity: 0.3;
+}
+
+/* Animación del borde resplandeciente */
+@keyframes borderGlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================
+   IMÁGENES DE PROYECTOS
+   ============================================ */
+.proyecto-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  flex-shrink: 0;
+  /* brightness lo maneja Tailwind */
+  transition: transform 0.4s ease;
+}
+
+.proyecto-card:hover img {
+  transform: scale(1.1);
+}
+
+/* ============================================
+   CONTENIDO DE PROYECTOS
+   ============================================ */
+.proyecto-content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Títulos de proyectos con text-shadow */
+.proyecto-content h5 {
+  color: #00ff95;
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 0.75rem;
+  /* Las clases text-shadow-glow-* se aplican en el HTML */
+  transition: all 0.3s ease;
+}
+
+.proyecto-card:hover .proyecto-content h5 {
+  transform: scale(1.05);
+  letter-spacing: 0.5px;
+}
+
+/* Descripción del proyecto */
+.proyecto-content p {
+  color: #e0e0e0;
+  line-height: 1.6;
+  flex-grow: 1;
+  font-size: 1.05rem;
+}
+
+/* ============================================
+   BOTONES "VER DEMO" - EFECTO AVANZADO
+   ============================================ */
+.proyecto-btn {
+  /* Estilos base */
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, #00f7ff 0%, #00ff95 100%);
+  color: #000;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  width: 100%;
+  margin-top: auto;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  
+  /* Transiciones suaves */
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  /* Sombra inicial */
+  box-shadow: 
+    0 4px 15px rgba(0, 247, 255, 0.4),
+    inset 0 -3px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Efecto hover del botón */
+.proyecto-btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  
+  /* Sombra más intensa */
+  box-shadow: 
+    0 10px 30px rgba(0, 247, 255, 0.6),
+    0 0 40px rgba(0, 255, 149, 0.4),
+    inset 0 -3px 10px rgba(0, 0, 0, 0.3);
+  
+  /* Gradiente invertido */
+  background: linear-gradient(135deg, #00ff95 0%, #00f7ff 100%);
+  
+  /* Brillo del texto */
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+/* Efecto active (cuando se hace click) */
+.proyecto-btn:active {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 
+    0 5px 15px rgba(0, 247, 255, 0.5),
+    inset 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Efecto de pulso al pasar el mouse */
+@keyframes buttonPulse {
+  0%, 100% {
+    box-shadow: 
+      0 10px 30px rgba(0, 247, 255, 0.6),
+      0 0 40px rgba(0, 255, 149, 0.4);
+  }
+  50% {
+    box-shadow: 
+      0 10px 35px rgba(0, 247, 255, 0.8),
+      0 0 50px rgba(0, 255, 149, 0.6);
+  }
+}
+
+.proyecto-btn:hover {
+  animation: buttonPulse 1.5s ease-in-out infinite;
+}
+
+/* ============================================
+   ANIMACIONES DE ENTRADA
+   ============================================ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Aplicar animación a las tarjetas con delay */
+.proyecto-card {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.proyecto-card:nth-child(1) { animation-delay: 0.1s; }
+.proyecto-card:nth-child(2) { animation-delay: 0.3s; }
+.proyecto-card:nth-child(3) { animation-delay: 0.5s; }
+
+/* ============================================
+   EFECTO DE PARTÍCULAS EN EL FONDO (OPCIONAL)
+   ============================================ */
+.proyecto-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(0, 247, 255, 0.05) 1px, transparent 1px),
+    radial-gradient(circle at 80% 70%, rgba(0, 255, 149, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.proyecto-card:hover::after {
+  opacity: 1;
+}
+
+/* Asegurar que el contenido esté sobre el fondo */
+.proyecto-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================
+   RESPONSIVE - TABLETS
+   ============================================ */
+@media (min-width: 768px) {
+  .proyectos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .proyecto-card {
+    min-height: 520px;
+  }
+  
+  .proyecto-card img {
+    height: 240px;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - DESKTOP
+   ============================================ */
+@media (min-width: 1024px) {
+  .proyectos-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .proyecto-card img {
+    height: 220px;
+  }
+  
+  .proyecto-content {
+    padding: 1.75rem;
+  }
+  
+  .proyecto-content h5 {
+    font-size: 1.5rem;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - MÓVILES PEQUEÑOS
+   ============================================ */
+@media (max-width: 480px) {
+  #proyectos h2 {
+    font-size: 2rem;
+  }
+  
+  .proyecto-card {
+    min-height: 450px;
+  }
+  
+  .proyecto-card img {
+    height: 180px;
+  }
+  
+  .proyecto-content {
+    padding: 1.25rem;
+  }
+  
+  .proyecto-content h5 {
+    font-size: 1.25rem;
+  }
+  
+  .proyecto-btn {
+    font-size: 0.95rem;
+    padding: 0.875rem 1.25rem;
+  }
+}
+
+/* ============================================
+   ACCESIBILIDAD
+   ============================================ */
+
+/* Focus visible para teclado */
+.proyecto-btn:focus-visible {
+  outline: 3px solid #00f7ff;
+  outline-offset: 3px;
+}
+
+/* Reducir movimiento para usuarios con preferencias de accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  .proyecto-card,
+  .proyecto-btn,
+  .proyecto-card img {
+    animation: none;
+    transition: none;
+  }
+  
+  .proyecto-card:hover,
+  .proyecto-btn:hover {
+    transform: none;
+  }
+}

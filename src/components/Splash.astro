@@ -1,0 +1,81 @@
+---
+// ============================================
+// COMPONENTE SPLASH SCREEN PERSONALIZADO
+// ============================================
+// Componente reutilizable para mostrar una pantalla
+// de presentación antes de cargar cada página
+// ============================================
+// IMPORTANTE: Los estilos están en src/styles/splash.css
+// IMPORTANTE: La lógica está en src/scripts/splash.js
+// ============================================
+
+// Props opcionales para personalizar el splash
+interface Props {
+  titulo?: string;
+  subtitulo?: string;
+  colorPrimario?: string; 
+}
+
+// Valores por defecto si no se pasan props
+const {
+  titulo = "JEAMPIER REYES",
+  subtitulo = "Ingeniero de Sistemas e Informática",
+  colorPrimario = "#00f7ff",
+} = Astro.props;
+---
+
+<!-- ============================================
+     ESTRUCTURA DEL SPLASH - SOLO HTML
+     ============================================ 
+     Los estilos están en: src/styles/splash.css
+     El JavaScript está en: src/scripts/splash.js
+     ============================================ -->
+<div id="intro-splash" class="splash-container" data-color={colorPrimario}>
+  <!-- Fondo con efecto de partículas tecnológicas -->
+  <div class="tech-background">
+    <div class="particles"></div>
+    <div class="circuit-lines"></div>
+  </div>
+
+  <!-- Elemento de dragón tecnológico IZQUIERDO -->
+  <div class="dragon-tech dragon-left">
+    <div class="dragon-body"></div>
+    <div class="dragon-wings"></div>
+    <div class="dragon-tail"></div>
+  </div>
+
+  <!-- Elemento de dragón tecnológico DERECHO -->
+  <div class="dragon-tech dragon-right">
+    <div class="dragon-body"></div>
+    <div class="dragon-wings"></div>
+    <div class="dragon-tail"></div>
+  </div>
+
+  <div class="splash-content">
+    <!-- Contenedor de la foto de perfil con marco tecnológico -->
+    <div class="profile-container">
+      <div class="profile-frame">
+        <img
+          src="/img/Perfil.jpeg"
+          alt="Foto de Jeampier Reyes"
+          class="profile-image"
+        />
+        <div class="profile-glow"></div>
+      </div>
+    </div>
+
+    <!-- Título principal -->
+    <h1 class="splash-title">{titulo}</h1>
+
+    <!-- Subtítulo -->
+    <p class="splash-subtitle">{subtitulo}</p>
+
+    <!-- Indicador de carga -->
+    <div class="splash-loader">
+      <div class="loader-bar"></div>
+    </div>
+
+    <!-- Texto de carga -->
+    <p class="loading-text">inicializando sistemas...</p>
+  </div>
+</div>

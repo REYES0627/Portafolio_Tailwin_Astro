@@ -1,0 +1,156 @@
+---
+// ============================================
+// PÁGINA PROYECTOS
+// ============================================
+// Archivo: src/pages/proyectos.astro
+// Descripción: Showcase de proyectos personales
+// ============================================
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/proyectos.css";
+---
+
+<BaseLayout
+  title="Proyectos - Mi Portafolio"
+  splashTitulo="MIS PROYECTOS"
+  splashSubtitulo="Proyectos realizados"
+  splashColor="#4ecdc4"
+>
+  <!-- ============================================
+       SECCIÓN PROYECTOS
+       ============================================ -->
+  <section id="proyectos">
+    <h2>Proyectos</h2>
+
+    <div class="proyectos-grid">
+      <!-- ============================================
+           PROYECTO 1 - AUTÓMATA
+           ============================================ -->
+      <div
+        class="proyecto-card border-4 border-emerald-400 rounded-xl shadow-2xl shadow-emerald-500/30 hover:shadow-emerald-500/60 transition-all duration-300"
+      >
+        <!-- Imagen con brightness -->
+        <img
+          src="/img/Automata.png"
+          alt="Automata de Insights Educativos"
+          class="brightness-100 hover:brightness-110 transition-all duration-300"
+        />
+
+        <div class="proyecto-content">
+          <h5 class="text-shadow-glow-emerald">
+            Autómata de Insights Educativos
+          </h5>
+          <p>Diseño del autómata con un enfoque educativo.</p>
+
+          <!-- Botón mejorado con Tailwind -->
+          <a
+            href="https://automata-ten.vercel.app/"
+            target="_blank"
+            class="proyecto-btn group relative overflow-hidden"
+          >
+            <!-- Efecto de brillo animado -->
+            <span
+              class="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"
+            ></span>
+
+            <!-- Texto del botón -->
+            <span class="relative flex items-center justify-center gap-2">
+              <i class="fas fa-eye"></i>
+              Ver Demo
+              <i
+                class="fas fa-arrow-right group-hover:translate-x-1 transition-transform duration-300"
+              ></i>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ============================================
+           PROYECTO 2 - CEVICHERÍA
+           ============================================ -->
+      <div
+        class="proyecto-card border-4 border-cyan-400 rounded-xl shadow-2xl shadow-cyan-500/30 hover:shadow-cyan-500/60 transition-all duration-300"
+      >
+        <!-- Imagen con brightness -->
+        <img
+          src="/img/PaginaWebCevicheria.png"
+          alt="Pagina web de una Cevicheria"
+          class="brightness-100 hover:brightness-110 transition-all duration-300"
+        />
+
+        <div class="proyecto-content">
+          <h5 class="text-shadow-glow-cyan">Página Web de una Cevichería</h5>
+          <p>Página web hecha con HTML, CSS y JavaScript.</p>
+
+          <!-- Botón mejorado con Tailwind -->
+          <a
+            href="https://paginaweb-wine-mu.vercel.app/"
+            target="_blank"
+            class="proyecto-btn group relative overflow-hidden"
+          >
+            <!-- Efecto de brillo animado -->
+            <span
+              class="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"
+            ></span>
+
+            <!-- Texto del botón -->
+            <span class="relative flex items-center justify-center gap-2">
+              <i class="fas fa-eye"></i>
+              Ver Demo
+              <i
+                class="fas fa-arrow-right group-hover:translate-x-1 transition-transform duration-300"
+              ></i>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ============================================
+           PROYECTO 3 - VIDEOJUEGO
+           ============================================ -->
+      <div
+        class="proyecto-card border-4 border-purple-400 rounded-xl shadow-2xl shadow-purple-500/30 hover:shadow-purple-500/60 transition-all duration-300"
+      >
+        <!-- Imagen con brightness -->
+        <img
+          src="/img/VideojuegoCDD.png"
+          alt="Videojuego Cuerdas del Destino"
+          class="brightness-100 hover:brightness-110 transition-all duration-300"
+        />
+
+        <div class="proyecto-content">
+          <h5 class="text-shadow-glow-purple">
+            Videojuego "Cuerdas del Destino"
+          </h5>
+          <p>Videojuego desarrollado en Unity en estado inicial.</p>
+
+          <!-- Botón mejorado con Tailwind -->
+          <a
+            href="https://asteroide.vercel.app/"
+            target="_blank"
+            class="proyecto-btn group relative overflow-hidden"
+          >
+            <!-- Efecto de brillo animado -->
+            <span
+              class="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"
+            ></span>
+
+            <!-- Texto del botón -->
+            <span class="relative flex items-center justify-center gap-2">
+              <i class="fas fa-gamepad"></i>
+              Ver Demo
+              <i
+                class="fas fa-arrow-right group-hover:translate-x-1 transition-transform duration-300"
+              ></i>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SCRIPT DE PARTÍCULAS DEL CURSOR
+       ============================================ -->
+  <script src="/src/scripts/cursor-particles.js"></script>
+</BaseLayout>

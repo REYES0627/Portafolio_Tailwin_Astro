@@ -1,0 +1,519 @@
+/* ============================================
+   SPLASH SCREEN - ESTILOS PERSONALIZADOS
+   ============================================
+   Archivo: src/styles/splash.css
+   Descripción: Estilos para la pantalla de presentación
+   con diseño tecnológico y elementos de dragón
+   ============================================ */
+
+/* ============================================
+   CONTENEDOR PRINCIPAL DEL SPLASH
+   ============================================ */
+.splash-container {
+  /* Posicionamiento fijo para cubrir toda la pantalla */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  
+  /* Fondo oscuro tecnológico */
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+  
+  /* Centrar el contenido */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  /* Z-index alto para estar sobre todo */
+  z-index: 9999;
+  
+  /* Opacidad inicial (visible) */
+  opacity: 1;
+  
+  /* Transición suave al ocultar */
+  transition: opacity 0.8s ease-out;
+  
+  /* Ocultar overflow para elementos de fondo */
+  overflow: hidden;
+}
+
+/* ============================================
+   FONDO TECNOLÓGICO CON EFECTOS
+   ============================================ */
+.tech-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Partículas tecnológicas flotantes */
+.particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(0, 247, 255, 0.1) 1px, transparent 1px),
+    radial-gradient(circle at 80% 70%, rgba(0, 247, 255, 0.1) 1px, transparent 1px),
+    radial-gradient(circle at 40% 80%, rgba(0, 247, 255, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px, 70px 70px, 90px 90px;
+  animation: floatParticles 20s infinite linear;
+}
+
+/* Líneas de circuito animadas */
+.circuit-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(90deg, transparent 95%, rgba(0, 247, 255, 0.1) 100%),
+    linear-gradient(0deg, transparent 95%, rgba(0, 247, 255, 0.1) 100%);
+  background-size: 30px 30px;
+  animation: circuitPulse 3s infinite alternate;
+}
+
+/* ============================================
+   DRAGONES TECNOLÓGICOS (IZQUIERDO Y DERECHO)
+   ============================================ */
+.dragon-tech {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  z-index: 2;
+  opacity: 0.7;
+}
+
+/* Dragón izquierdo */
+.dragon-left {
+  top: 20%;
+  left: 10%;
+  animation: dragonFloat 6s infinite ease-in-out;
+}
+
+/* Dragón derecho */
+.dragon-right {
+  top: 20%;
+  right: 10%;
+  animation: dragonFloat 6s infinite ease-in-out 1s;
+}
+
+/* Cuerpo del dragón */
+.dragon-body {
+  position: absolute;
+  width: 60px;
+  height: 100px;
+  background: linear-gradient(135deg, #00f7ff, #0066ff);
+  border-radius: 50% 50% 40% 40%;
+  top: 25px;
+  left: 45px;
+  box-shadow: 
+    0 0 20px #00f7ff,
+    inset 0 0 10px rgba(255, 255, 255, 0.3);
+  animation: bodyGlow 3s infinite alternate;
+}
+
+/* Alas del dragón */
+.dragon-wings {
+  position: absolute;
+  width: 120px;
+  height: 80px;
+  background: linear-gradient(135deg, transparent, rgba(0, 247, 255, 0.3));
+  border-radius: 50%;
+  top: 30px;
+  left: 15px;
+  box-shadow: 0 0 15px rgba(0, 247, 255, 0.5);
+  animation: wingFlap 4s infinite ease-in-out;
+}
+
+/* Cola del dragón */
+.dragon-tail {
+  position: absolute;
+  width: 80px;
+  height: 10px;
+  background: linear-gradient(90deg, #00f7ff, transparent);
+  top: 80px;
+  left: 100px;
+  border-radius: 0 5px 5px 0;
+  box-shadow: 0 0 10px #00f7ff;
+  animation: tailSway 2s infinite alternate;
+}
+
+/* ============================================
+   CONTENEDOR DE PERFIL (MEJOR CENTRADO)
+   ============================================ */
+.profile-container {
+  position: relative;
+  margin-bottom: 2rem;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Marco de la foto de perfil */
+.profile-frame {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  padding: 5px;
+  background: linear-gradient(135deg, #00f7ff, #0066ff, #00f7ff);
+  box-shadow: 
+    0 0 20px #00f7ff,
+    0 0 40px rgba(0, 247, 255, 0.5);
+  animation: frameRotate 10s infinite linear;
+}
+
+/* Imagen de perfil */
+.profile-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #0a0a0a;
+}
+
+/* Efecto de brillo alrededor de la foto */
+.profile-glow {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 247, 255, 0.3) 0%, transparent 70%);
+  z-index: -1;
+  animation: glowPulse 3s infinite alternate;
+}
+
+/* ============================================
+   CONTENIDO CENTRADO DEL SPLASH
+   ============================================ */
+.splash-content {
+  text-align: center;
+  z-index: 3;
+  position: relative;
+  animation: fadeInUp 0.8s ease-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* ============================================
+   TÍTULO PRINCIPAL
+   ============================================ */
+.splash-title {
+  /* Tamaño grande */
+  font-size: 2.5rem;
+  font-weight: 700;
+  
+  /* Color con gradiente tecnológico */
+  background: linear-gradient(135deg, #00f7ff, #ffffff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  
+  /* Espaciado */
+  margin-bottom: 0.5rem;
+  
+  /* Estilo del texto */
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  
+  /* Animación de entrada con delay */
+  animation: fadeInUp 0.8s ease-out 0.2s backwards;
+  
+  /* Efecto de texto brillante */
+  text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+}
+
+/* ============================================
+   SUBTÍTULO
+   ============================================ */
+.splash-subtitle {
+  /* Tamaño mediano */
+  font-size: 1.5rem;
+  font-weight: 300;
+  
+  /* Color gris claro */
+  color: #bbb;
+  
+  /* Espaciado */
+  margin-bottom: 2rem;
+  
+  /* Estilo del texto */
+  letter-spacing: 2px;
+  
+  /* Animación de entrada con más delay */
+  animation: fadeInUp 0.8s ease-out 0.4s backwards;
+}
+
+/* ============================================
+   CONTENEDOR DE LA BARRA DE CARGA
+   ============================================ */
+.splash-loader {
+  /* Dimensiones de la barra */
+  width: 200px;
+  height: 3px;
+  
+  /* Fondo semi-transparente */
+  background: rgba(255, 255, 255, 0.1);
+  
+  /* Bordes redondeados */
+  border-radius: 10px;
+  
+  /* Centrar */
+  margin: 0 auto 1rem;
+  
+  /* Ocultar overflow para el efecto de carga */
+  overflow: hidden;
+  
+  /* Animación de entrada con más delay */
+  animation: fadeInUp 0.8s ease-out 0.8s backwards;
+}
+
+/* ============================================
+   BARRA DE CARGA ANIMADA
+   ============================================ */
+.loader-bar {
+  /* Altura completa del contenedor */
+  height: 100%;
+  
+  /* Degradado animado */
+  background: linear-gradient(90deg, #00f7ff, #ffffff, #00f7ff);
+  
+  /* Animación de desplazamiento infinita */
+  animation: loadBar 2s ease-in-out infinite;
+  
+  /* Efecto de brillo */
+  box-shadow: 0 0 10px #00f7ff;
+}
+
+/* ============================================
+   TEXTO DE CARGA
+   ============================================ */
+.loading-text {
+  color: #888;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: lowercase;
+  animation: fadeInUp 0.8s ease-out 1s backwards;
+}
+
+/* ============================================
+   ESTADO OCULTO (activado por JavaScript)
+   ============================================ */
+.splash-container.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ============================================
+   ANIMACIONES KEYFRAMES
+   ============================================ */
+
+/* Animación de entrada desde abajo con fade */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animación de la barra de carga (desplazamiento) */
+@keyframes loadBar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Animación de partículas flotantes */
+@keyframes floatParticles {
+  0% {
+    transform: translateY(0) translateX(0);
+  }
+  100% {
+    transform: translateY(-100px) translateX(50px);
+  }
+}
+
+/* Animación de pulso para líneas de circuito */
+@keyframes circuitPulse {
+  0% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0.7;
+  }
+}
+
+/* Animación de flotación para el dragón */
+@keyframes dragonFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+/* Animación de aleteo para las alas del dragón */
+@keyframes wingFlap {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.8);
+  }
+}
+
+/* Animación de movimiento de cola */
+@keyframes tailSway {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(10deg);
+  }
+}
+
+/* Animación de brillo para el cuerpo del dragón */
+@keyframes bodyGlow {
+  0% {
+    box-shadow: 
+      0 0 20px #00f7ff,
+      inset 0 0 10px rgba(255, 255, 255, 0.3);
+  }
+  100% {
+    box-shadow: 
+      0 0 30px #00f7ff,
+      0 0 50px rgba(0, 247, 255, 0.5),
+      inset 0 0 15px rgba(255, 255, 255, 0.5);
+  }
+}
+
+/* Animación de rotación para el marco de la foto */
+@keyframes frameRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Animación de pulso para el brillo de la foto */
+@keyframes glowPulse {
+  0% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+}
+
+/* ============================================
+   RESPONSIVE - TABLETS Y MÓVILES
+   ============================================ */
+@media (max-width: 768px) {
+  /* Ajustar tamaño de los dragones */
+  .dragon-tech {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .dragon-left {
+    top: 10%;
+    left: 5%;
+  }
+  
+  .dragon-right {
+    top: 10%;
+    right: 5%;
+  }
+  
+  .dragon-body {
+    width: 40px;
+    height: 70px;
+    top: 15px;
+    left: 30px;
+  }
+  
+  .dragon-wings {
+    width: 80px;
+    height: 60px;
+    top: 20px;
+    left: 10px;
+  }
+  
+  .dragon-tail {
+    width: 60px;
+    top: 60px;
+    left: 70px;
+  }
+
+  /* Reducir tamaño del marco de perfil */
+  .profile-frame {
+    width: 120px;
+    height: 120px;
+  }
+
+  /* Reducir tamaño del título */
+  .splash-title {
+    font-size: 2rem;
+    letter-spacing: 2px;
+  }
+
+  /* Reducir tamaño del subtítulo */
+  .splash-subtitle {
+    font-size: 1.2rem;
+  }
+
+  /* Reducir ancho de la barra de carga */
+  .splash-loader {
+    width: 150px;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - MÓVILES PEQUEÑOS
+   ============================================ */
+@media (max-width: 480px) {
+  /* Ocultar dragones en móviles pequeños */
+  .dragon-tech {
+    display: none;
+  }
+  
+  /* Ajustes adicionales para pantallas muy pequeñas */
+  .profile-frame {
+    width: 100px;
+    height: 100px;
+  }
+
+  .splash-title {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+  }
+
+  .splash-subtitle {
+    font-size: 1rem;
+    letter-spacing: 1px;
+  }
+
+  .splash-loader {
+    width: 120px;
+  }
+}

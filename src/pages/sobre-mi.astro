@@ -1,0 +1,196 @@
+---
+// ============================================
+// PÁGINA SOBRE MÍ
+// ============================================
+// Archivo: src/pages/sobre-mi.astro
+// Descripción: Información personal y profesional
+// ============================================
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/sobre-mi.css";
+---
+
+<BaseLayout
+  title="Sobre Mí - Mi Portafolio"
+  splashTitulo="SOBRE MÍ"
+  splashSubtitulo="Conoce mi historia"
+  splashColor="#ff6b6b"
+>
+  <!-- ============================================
+       SECCIÓN SOBRE MÍ
+       ============================================ -->
+  <section id="sobre-mi">
+    <h2>Sobre mí</h2>
+
+    <div class="sobre-mi-contenido">
+      <div class="sobre-mi-imagen">
+        <!-- Imagen con brightness de Tailwind -->
+        <img
+          src="/img/Perfil.jpeg"
+          alt="Foto de Jeampier Reyes"
+          class="brightness-110 hover:brightness-125 transition-all duration-300"
+        />
+      </div>
+
+      <div class="sobre-mi-texto">
+        <p class="texto-destacado">
+          ¡Hola! Soy <strong>Jeampier Reyes Bruno</strong>, estudiante de
+          Ingeniería de Sistemas e Informática en el tercer ciclo. Más allá de
+          las aulas, me apasiona tener un estilo de vida equilibrado.
+        </p>
+        <p class="texto-normal">
+          Disfruto de la música para relajar la mente, me sumerjo en el desafío
+          de la matemática para fortalecer el pensamiento lógico, y encuentro en
+          el tenis de mesa una forma de liberar energía y agudizar mis reflejos.
+        </p>
+      </div>
+    </div>
+
+    <!-- Sección de tarjetas -->
+    <h3 class="titulo-seccion">Mis Intereses y Pasiones</h3>
+
+    <div class="tarjetas-grid">
+      <!-- ============================================
+           TARJETA 1 - MÚSICA
+           ============================================ -->
+      <div
+        class="tarjeta card-dark-primary border-4 border-blue-400 rounded-xl shadow-2xl shadow-blue-500/30 hover:shadow-blue-500/50 transition-all duration-300"
+      >
+        <div class="tarjeta-header text-shadow-glow-blue">Pasión Musical</div>
+        <div class="tarjeta-body">
+          <h5 class="tarjeta-titulo">Música</h5>
+          <p class="tarjeta-texto">
+            La música es mi refugio creativo. Disfruto explorando diferentes
+            géneros y artistas, encontrando en cada melodía una fuente de
+            inspiración y relajación que complementa mi trabajo en el
+            desarrollo.
+          </p>
+        </div>
+      </div>
+
+      <!-- ============================================
+           TARJETA 2 - MATEMÁTICAS
+           ============================================ -->
+      <div
+        class="tarjeta card-dark-secondary border-4 border-slate-400 rounded-xl shadow-2xl shadow-slate-500/30 hover:shadow-slate-500/50 transition-all duration-300"
+      >
+        <div class="tarjeta-header text-shadow-glow-slate">
+          Desafío Intelectual
+        </div>
+        <div class="tarjeta-body">
+          <h5 class="tarjeta-titulo">Matemáticas</h5>
+          <p class="tarjeta-texto">
+            Las matemáticas representan para mí el desafío perfecto. Me apasiona
+            resolver problemas complejos y aplicar el pensamiento lógico tanto
+            en mis estudios como en proyectos de programación.
+          </p>
+        </div>
+      </div>
+
+      <!-- ============================================
+           TARJETA 3 - TENIS DE MESA
+           ============================================ -->
+      <div
+        class="tarjeta card-dark-success border-4 border-green-400 rounded-xl shadow-2xl shadow-green-500/30 hover:shadow-green-500/50 transition-all duration-300"
+      >
+        <div class="tarjeta-header text-shadow-glow-green">
+          Actividad Física
+        </div>
+        <div class="tarjeta-body">
+          <h5 class="tarjeta-titulo">Tenis de Mesa</h5>
+          <p class="tarjeta-texto">
+            El tenis de mesa es mi deporte favorito. Más que un juego, es una
+            práctica que me ayuda a mantener la concentración, mejorar los
+            reflejos y liberar el estrés después de largas sesiones de coding.
+          </p>
+        </div>
+      </div>
+
+      <!-- ============================================
+           TARJETA 4 - DESARROLLO
+           ============================================ -->
+      <div
+        class="tarjeta card-dark-info border-4 border-cyan-400 rounded-xl shadow-2xl shadow-cyan-500/30 hover:shadow-cyan-500/50 transition-all duration-300"
+      >
+        <div class="tarjeta-header text-shadow-glow-cyan">Profesión</div>
+        <div class="tarjeta-body">
+          <h5 class="tarjeta-titulo">Desarrollo de Software</h5>
+          <p class="tarjeta-texto">
+            Como futuro ingeniero de sistemas, me fascina crear soluciones
+            tecnológicas innovadoras. Disfruto especialmente del desarrollo de
+            aplicaciones y videojuegos donde puedo combinar creatividad y
+            lógica.
+          </p>
+        </div>
+      </div>
+
+      <!-- ============================================
+           TARJETA 5 - VIDEOJUEGOS
+           ============================================ -->
+      <div
+        class="tarjeta card-dark-warning border-4 border-yellow-400 rounded-xl shadow-2xl shadow-yellow-500/30 hover:shadow-yellow-500/50 transition-all duration-300"
+      >
+        <div class="tarjeta-header text-shadow-glow-yellow">
+          Entretenimiento
+        </div>
+        <div class="tarjeta-body">
+          <h5 class="tarjeta-titulo">Videojuegos</h5>
+          <p class="tarjeta-texto">
+            Los videojuegos no son solo entretenimiento para mí, son una fuente
+            de inspiración para mis proyectos de desarrollo. Analizo mecánicas
+            de juego y diseños que luego aplico en mis creaciones.
+          </p>
+        </div>
+      </div>
+
+      <!-- ============================================
+           TARJETA 6 - OBJETIVOS
+           ============================================ -->
+      <div
+        class="tarjeta card-dark-purple border-4 border-purple-400 rounded-xl shadow-2xl shadow-purple-500/30 hover:shadow-purple-500/50 transition-all duration-300"
+      >
+        <div class="tarjeta-header text-shadow-glow-purple">Visión Futura</div>
+        <div class="tarjeta-body">
+          <h5 class="tarjeta-titulo">Metas Profesionales</h5>
+          <p class="tarjeta-texto">
+            Mi objetivo es convertirme en un desarrollador full-stack
+            especializado en la creación de experiencias digitales innovadoras
+            que combinen funcionalidad, diseño y tecnología de vanguardia.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================
+         SECCIÓN ADICIONAL
+         ============================================ -->
+    <div class="seccion-adicional">
+      <div
+        class="tarjeta card-dark-primary border-4 border-blue-500 rounded-xl shadow-2xl shadow-blue-500/40"
+      >
+        <div class="tarjeta-body">
+          <h4 class="tarjeta-titulo-grande">
+            ¿Por qué elegí Ingeniería de Sistemas?
+          </h4>
+          <p class="tarjeta-texto-grande">
+            Elegí esta carrera porque me permite combinar mi pasión por la
+            tecnología con mi interés por resolver problemas complejos. Cada
+            línea de código representa para mí un desafío y una oportunidad para
+            crear algo que pueda impactar positivamente en la vida de las
+            personas.
+          </p>
+          <p class="tarjeta-texto-grande">
+            Mi visión es especializarme en el desarrollo de aplicaciones
+            innovadoras y videojuegos, uniendo mis habilidades técnicas con mi
+            creatividad para ofrecer experiencias digitales únicas y memorables.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SCRIPT DE PARTÍCULAS DEL CURSOR
+       ============================================ -->
+  <script src="/src/scripts/cursor-particles.js"></script>
+</BaseLayout>
