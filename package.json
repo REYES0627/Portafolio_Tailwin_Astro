@@ -1,5 +1,5 @@
 {
-  "name": "my-astro-app",
+  "name": "portafolio-jeampier",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
@@ -9,8 +9,11 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@iconify-json/lucide": "^1.2.168",
+    "@iconify-json/simple-icons": "^1.2.107",
     "@tailwindcss/vite": "^4.1.13",
     "astro": "^5.13.11",
+    "astro-icon": "^1.2.0",
     "tailwindcss": "^4.1.13"
   }
 }
