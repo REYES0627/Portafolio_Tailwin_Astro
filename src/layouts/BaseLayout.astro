@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import Header from "../components/Header.astro";
 import { site } from "../data/site";
 
 export interface Props {
@@ -92,6 +93,8 @@ const jsonLd = JSON.stringify(personJsonLd).replace(/</g, "\\u003c");
 
   <body>
     <a href="#contenido" class="skip-link">Saltar al contenido</a>
+
+    <Header />
 
     <main id="contenido">
       <slot />

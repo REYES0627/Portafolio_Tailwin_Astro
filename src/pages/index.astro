@@ -1,16 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { site } from "../data/site";
+import Hero from "../components/Hero.astro";
 ---
 
 <BaseLayout>
-  <section class="section container-page">
-    <p class="eyebrow">Portafolio</p>
-    <h1 class="reveal mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
-      {site.nombre}
-    </h1>
-    <p class="reveal mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-      {site.titulo}
-    </p>
-  </section>
+  <Hero />
+
+  <!-- Placeholders: se completarán en las siguientes fases -->
+  <section id="sobre-mi" class="min-h-[70vh]" aria-label="Sobre mí"></section>
+  <section id="proyectos" class="min-h-[70vh]" aria-label="Proyectos"></section>
+  <section id="habilidades" class="min-h-[70vh]" aria-label="Habilidades"></section>
+  <section id="contacto" class="min-h-[70vh]" aria-label="Contacto"></section>
 </BaseLayout>
