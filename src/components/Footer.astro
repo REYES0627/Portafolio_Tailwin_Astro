@@ -1,0 +1,24 @@
+---
+import { Icon } from "astro-icon/components";
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-border">
+  <div
+    class="container-page flex flex-col gap-3 py-8 text-xs text-muted sm:flex-row sm:items-center sm:justify-between"
+  >
+    <p>© {currentYear} Jeampier Edgar Reyes Bruno</p>
+
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
+      <p>Hecho con Astro y Tailwind CSS</p>
+      <a
+        href="#inicio"
+        class="inline-flex items-center gap-1.5 self-start text-muted underline-offset-4 transition-colors hover:text-accent hover:underline sm:self-auto"
+      >
+        <Icon name="lucide:arrow-up" class="size-3.5" aria-hidden="true" />
+        Volver arriba
+      </a>
+    </div>
+  </div>
+</footer>

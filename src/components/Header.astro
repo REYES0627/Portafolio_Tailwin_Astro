@@ -189,7 +189,40 @@ const navLinkBase =
         { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
       );
 
+      const lastSectionId = sectionIds[sectionIds.length - 1];
+
+      const syncActiveAtBottom = () => {
+        if (!lastSectionId) return;
+
+        const atBottom =
+          window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 2;
+
+        if (atBottom && currentId !== lastSectionId) {
+          currentId = lastSectionId;
+          setActiveLink(lastSectionId);
+        }
+      };
+
       sections.forEach((section) => observer.observe(section));
+      syncActiveAtBottom();
+
+      let scrollTicking = false;
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (scrollTicking) return;
+
+          scrollTicking = true;
+
+          window.requestAnimationFrame(() => {
+            scrollTicking = false;
+            syncActiveAtBottom();
+          });
+        },
+        { passive: true }
+      );
     }
   })();
 </script>
