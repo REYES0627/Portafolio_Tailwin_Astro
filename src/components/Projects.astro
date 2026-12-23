@@ -5,6 +5,7 @@ import { projects } from "../data/projects";
 const projectCards = projects.map((project, index) => ({
   ...project,
   reversed: index % 2 === 1,
+  contentClass: `min-w-0 break-words${index % 2 === 1 ? " lg:order-1" : ""}`,
 }));
 ---
 
@@ -42,10 +43,10 @@ const projectCards = projects.map((project, index) => ({
             />
           </div>
 
-          <div class={project.reversed ? "lg:order-1" : undefined}>
+          <div class={project.contentClass}>
             <ul class="flex flex-wrap gap-2" aria-label="Etiquetas del proyecto">
               {project.etiquetas.map((etiqueta) => (
-                <li class="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-2 px-2.5 py-1 font-mono text-[11px] leading-none text-muted">
+                <li class="inline-flex max-w-full items-center gap-1.5 rounded-full border border-border bg-surface-2 px-2.5 py-1 font-mono text-xs leading-snug text-muted">
                   {etiqueta === "Código y despliegue privados" && (
                     <Icon name="lucide:lock" class="size-3" aria-hidden="true" />
                   )}
@@ -68,26 +69,26 @@ const projectCards = projects.map((project, index) => ({
 
             <div class="mt-6 space-y-5 border-t border-border pt-5">
               <div>
-                <h4 class="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
+                <h4 class="font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent">
                   MI APORTE
                 </h4>
                 <p class="mt-2 text-sm leading-relaxed text-muted">{project.aporte}</p>
               </div>
 
               <div>
-                <h4 class="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
+                <h4 class="font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent">
                   RETO TÉCNICO
                 </h4>
                 <p class="mt-2 text-sm leading-relaxed text-muted">{project.reto}</p>
               </div>
 
               <div>
-                <h4 class="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
+                <h4 class="font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent">
                   STACK
                 </h4>
                 <ul class="mt-2.5 flex flex-wrap gap-1.5" aria-label="Tecnologías del proyecto">
                   {project.stack.map((tech) => (
-                    <li class="rounded-lg border border-border bg-surface-2 px-2 py-1 font-mono text-[11px] leading-none text-muted">
+                    <li class="max-w-full break-words rounded-lg border border-border bg-surface-2 px-2 py-1 font-mono text-xs leading-snug text-muted">
                       {tech}
                     </li>
                   ))}

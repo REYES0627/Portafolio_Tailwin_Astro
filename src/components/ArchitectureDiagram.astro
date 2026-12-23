@@ -1,14 +1,24 @@
 ---
 import { architectures, layerColors } from "../data/architectures";
-import type { ArchitectureNode } from "../data/architectures";
+import type { Architecture, ArchitectureNode } from "../data/architectures";
 
 const DEFAULT_NODE_ID = "api";
+
+// Métricas de la variante escritorio (viewBox 640x360)
 const NODE_WIDTH = 184;
 const NODE_HEIGHT = 72;
 const NODE_RADIUS = 12;
 const LINE_HEIGHT = 22;
 const ARROW_LENGTH = 10;
 const ARROW_HALF_HEIGHT = 4.5;
+
+// Métricas de la variante móvil (viewBox 360 de ancho)
+const MOBILE_NODE_HEIGHT = 64;
+const MOBILE_NARROW_WIDTH = 108;
+const MOBILE_WIDE_WIDTH = 200;
+const MOBILE_LINE_HEIGHT = 18;
+
+type VariantKind = "mobile" | "desktop";
 
 const wrapTitle = (title: string, maxChars = 17): string[] => {
   if (title.length <= maxChars) return [title];
@@ -33,7 +43,16 @@ const wrapTitle = (title: string, maxChars = 17): string[] => {
   return lines;
 };
 
-const getEdgeGeometry = (from: ArchitectureNode, to: ArchitectureNode) => {
+const wrapMobileTitle = (title: string): string[] => {
+  if (title.includes(" / ")) {
+    const [head, ...tail] = title.split(" / ");
+    return [`${head} /`, tail.join(" / ")];
+  }
+
+  return [title];
+};
+
+const getDesktopEdgeGeometry = (from: ArchitectureNode, to: ArchitectureNode) => {
   const startX = from.x + NODE_WIDTH / 2;
   const startY = from.y;
   const endX = to.x - NODE_WIDTH / 2 - ARROW_LENGTH;
@@ -47,51 +66,139 @@ const getEdgeGeometry = (from: ArchitectureNode, to: ArchitectureNode) => {
   };
 };
 
-const diagrams = architectures.map((architecture, index) => {
-  const nodesById = new Map(architecture.nodos.map((node) => [node.id, node]));
-  const defaultNode = nodesById.get(DEFAULT_NODE_ID) ?? architecture.nodos[0];
-  const defaultColor = layerColors[defaultNode.capa];
+const getMobileEdgeGeometry = (from: ArchitectureNode, to: ArchitectureNode) => {
+  const startX = from.xm;
+  const startY = from.ym + MOBILE_NODE_HEIGHT / 2;
+  const tipX = to.xm;
+  const tipY = to.ym - MOBILE_NODE_HEIGHT / 2;
+  const endY = tipY - ARROW_LENGTH;
+  const midY = (startY + endY) / 2;
 
-  const nodes = architecture.nodos.map((node) => {
-    const titleLines = wrapTitle(node.titulo);
-    const hasSub = Boolean(node.sub);
-    const twoLines = titleLines.length > 1;
+  return {
+    line: `M ${startX} ${startY} C ${startX} ${midY} ${tipX} ${midY} ${tipX} ${endY}`,
+    arrow: `M ${tipX} ${tipY} L ${tipX - ARROW_HALF_HEIGHT} ${endY} L ${tipX + ARROW_HALF_HEIGHT} ${endY} Z`,
+  };
+};
 
-    return {
-      ...node,
-      titleLines,
-      titleY: twoLines ? (hasSub ? -13 : -6) : hasSub ? -5 : 7,
-      subY: twoLines ? 24 : 15,
-      color: layerColors[node.capa],
-      active: node.id === defaultNode.id,
-    };
+const buildNode = (node: ArchitectureNode, kind: VariantKind, width: number) => {
+  const titleLines = kind === "mobile" ? wrapMobileTitle(node.titulo) : wrapTitle(node.titulo);
+  const hasSub = Boolean(node.sub);
+  const twoLines = titleLines.length > 1;
+
+  let titleY: number;
+  let subY: number;
+
+  if (kind === "mobile") {
+    if (twoLines) {
+      titleY = hasSub ? -14 : -5;
+      subY = hasSub ? 23 : 14;
+    } else {
+      titleY = hasSub ? -6 : 5.5;
+      subY = 14;
+    }
+  } else {
+    titleY = twoLines ? (hasSub ? -13 : -6) : hasSub ? -5 : 7;
+    subY = twoLines ? 24 : 15;
+  }
+
+  return {
+    ...node,
+    x: kind === "mobile" ? node.xm : node.x,
+    y: kind === "mobile" ? node.ym : node.y,
+    width,
+    height: kind === "mobile" ? MOBILE_NODE_HEIGHT : NODE_HEIGHT,
+    titleLines,
+    lineHeight: kind === "mobile" ? MOBILE_LINE_HEIGHT : LINE_HEIGHT,
+    titleY,
+    subY,
+    color: layerColors[node.capa],
+  };
+};
+
+const buildEdges = (
+  architecture: Architecture,
+  kind: VariantKind,
+  activeNodeId: string
+) =>
+  architecture.aristas.flatMap((edge) => {
+    const from = architecture.nodos.find((node) => node.id === edge.de);
+    const to = architecture.nodos.find((node) => node.id === edge.a);
+
+    if (!from || !to) return [];
+
+    const geometry =
+      kind === "mobile"
+        ? getMobileEdgeGeometry(from, to)
+        : getDesktopEdgeGeometry(from, to);
+
+    return [
+      {
+        ...edge,
+        ...geometry,
+        active: edge.de === activeNodeId || edge.a === activeNodeId,
+      },
+    ];
   });
 
-  const edges = architecture.aristas
-    .map((edge) => {
-      const from = nodesById.get(edge.de);
-      const to = nodesById.get(edge.a);
+const diagrams = architectures.map((architecture, index) => {
+  const defaultNode =
+    architecture.nodos.find((node) => node.id === DEFAULT_NODE_ID) ??
+    architecture.nodos[0];
+  const defaultColor = layerColors[defaultNode.capa];
 
-      if (!from || !to) return null;
+  // En móvil, los nodos que comparten fila (mismo ym) usan el ancho angosto.
+  const rowCounts = new Map<number, number>();
+  architecture.nodos.forEach((node) => {
+    rowCounts.set(node.ym, (rowCounts.get(node.ym) ?? 0) + 1);
+  });
 
-      return {
-        ...edge,
-        ...getEdgeGeometry(from, to),
-        active: edge.de === defaultNode.id || edge.a === defaultNode.id,
-      };
-    })
-    .filter((edge): edge is NonNullable<typeof edge> => edge !== null);
+  const mobileNodes = architecture.nodos.map((node) =>
+    buildNode(
+      node,
+      "mobile",
+      (rowCounts.get(node.ym) ?? 0) > 1 ? MOBILE_NARROW_WIDTH : MOBILE_WIDE_WIDTH
+    )
+  );
+  const desktopNodes = architecture.nodos.map((node) =>
+    buildNode(node, "desktop", NODE_WIDTH)
+  );
+
+  const variants = [
+    {
+      kind: "mobile" as const,
+      viewBox: `0 0 ${architecture.viewBoxMovil.ancho} ${architecture.viewBoxMovil.alto}`,
+      svgClass: "arch-svg arch-svg--mobile block h-auto w-full sm:hidden",
+      defaultHidden: false,
+      initialTabIndex: 0,
+      nodes: mobileNodes,
+      edges: buildEdges(architecture, "mobile", defaultNode.id),
+    },
+    {
+      kind: "desktop" as const,
+      viewBox: "0 0 640 360",
+      svgClass: "arch-svg arch-svg--desktop hidden h-auto w-full sm:block",
+      defaultHidden: true,
+      initialTabIndex: -1,
+      nodes: desktopNodes,
+      edges: buildEdges(architecture, "desktop", defaultNode.id),
+    },
+  ].map((variant) => ({
+    ...variant,
+    nodes: variant.nodes.map((node) => ({
+      ...node,
+      active: node.id === defaultNode.id,
+    })),
+  }));
 
   return {
     id: architecture.id,
     tab: architecture.tab,
     titulo: architecture.titulo,
     chips: architecture.chips,
-    nodes,
-    edges,
     defaultNode,
     defaultColor,
     isFirst: index === 0,
+    variants,
   };
 });
 ---
@@ -125,7 +232,7 @@ const diagrams = architectures.map((architecture, index) => {
             aria-controls={`arch-panel-${diagram.id}`}
             tabindex={diagram.isFirst ? 0 : -1}
             data-arch-tab={diagram.id}
-            class="rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted transition-colors hover:text-text aria-selected:bg-surface-2 aria-selected:text-text sm:px-3"
+            class="rounded-lg px-2.5 py-1.5 text-center text-xs font-medium leading-tight text-muted transition-colors hover:text-text aria-selected:bg-surface-2 aria-selected:text-text sm:px-3"
           >
             {diagram.tab}
           </button>
@@ -143,75 +250,80 @@ const diagrams = architectures.map((architecture, index) => {
         data-arch-panel={diagram.id}
         hidden={!diagram.isFirst}
       >
-        <h3 class="sr-only">{diagram.titulo}</h3>
+        <p class="sr-only">{diagram.titulo}</p>
 
-        <div class="overflow-x-auto px-4 pb-2 pt-4 sm:px-5 sm:pt-5">
-          <svg
-            viewBox="0 0 640 360"
-            role="img"
-            aria-label="Diagrama de arquitectura del proyecto seleccionado"
-            class="arch-svg block h-auto w-full min-w-[520px] sm:min-w-0"
-          >
-            {diagram.edges.map((edge) => (
-              <g
-                class={`arch-edge-group${edge.active ? " is-active" : ""}`}
-                data-edge-from={edge.de}
-                data-edge-to={edge.a}
-                aria-hidden="true"
-              >
-                <path class="arch-edge" d={edge.line} />
-                <path class="arch-edge-arrow" d={edge.arrow} />
-              </g>
-            ))}
-
-            {diagram.nodes.map((node) => (
-              <g
-                role="button"
-                tabindex="0"
-                aria-label={node.sub ? `${node.titulo}, ${node.sub}` : node.titulo}
-                aria-pressed={node.active ? "true" : "false"}
-                class={`arch-node${node.active ? " is-active" : ""}`}
-                data-node-id={node.id}
-                data-node-title={node.titulo}
-                data-node-detail={node.detalle}
-                data-node-color={node.color}
-                transform={`translate(${node.x}, ${node.y})`}
-                style={`--layer-color: ${node.color};`}
-              >
-                <rect
-                  class="arch-node-focus"
-                  x={-NODE_WIDTH / 2 - 4}
-                  y={-NODE_HEIGHT / 2 - 4}
-                  width={NODE_WIDTH + 8}
-                  height={NODE_HEIGHT + 8}
-                  rx={NODE_RADIUS + 4}
+        <div class="px-2.5 pb-2 pt-3 sm:px-5 sm:pb-2 sm:pt-5">
+          {diagram.variants.map((variant) => (
+            <svg
+              id={`arch-svg-${diagram.id}-${variant.kind}`}
+              viewBox={variant.viewBox}
+              role="img"
+              aria-label="Diagrama de arquitectura del proyecto seleccionado"
+              class={variant.svgClass}
+              data-arch-variant={variant.kind}
+              aria-hidden={variant.defaultHidden ? "true" : undefined}
+            >
+              {variant.edges.map((edge) => (
+                <g
+                  class={`arch-edge-group${edge.active ? " is-active" : ""}`}
+                  data-edge-from={edge.de}
+                  data-edge-to={edge.a}
                   aria-hidden="true"
-                />
-                <rect
-                  class="arch-node-rect"
-                  x={-NODE_WIDTH / 2}
-                  y={-NODE_HEIGHT / 2}
-                  width={NODE_WIDTH}
-                  height={NODE_HEIGHT}
-                  rx={NODE_RADIUS}
-                />
-                <text
-                  class="arch-node-title"
-                  text-anchor="middle"
-                  x="0"
-                  y={node.titleY}
-                >{node.titleLines.map((line, lineIndex) => <tspan x="0" dy={lineIndex === 0 ? 0 : LINE_HEIGHT}>{line}</tspan>)}</text>
-                {node.sub && (
+                >
+                  <path class="arch-edge" d={edge.line} />
+                  <path class="arch-edge-arrow" d={edge.arrow} />
+                </g>
+              ))}
+
+              {variant.nodes.map((node) => (
+                <g
+                  role="button"
+                  tabindex={variant.initialTabIndex}
+                  aria-label={node.sub ? `${node.titulo}, ${node.sub}` : node.titulo}
+                  aria-pressed={node.active ? "true" : "false"}
+                  class={`arch-node${node.active ? " is-active" : ""}`}
+                  data-node-id={node.id}
+                  data-node-title={node.titulo}
+                  data-node-detail={node.detalle}
+                  data-node-color={node.color}
+                  transform={`translate(${node.x}, ${node.y})`}
+                  style={`--layer-color: ${node.color};`}
+                >
+                  <rect
+                    class="arch-node-focus"
+                    x={-node.width / 2 - 4}
+                    y={-node.height / 2 - 4}
+                    width={node.width + 8}
+                    height={node.height + 8}
+                    rx={NODE_RADIUS + 4}
+                    aria-hidden="true"
+                  />
+                  <rect
+                    class="arch-node-rect"
+                    x={-node.width / 2}
+                    y={-node.height / 2}
+                    width={node.width}
+                    height={node.height}
+                    rx={NODE_RADIUS}
+                  />
                   <text
-                    class="arch-node-sub"
+                    class="arch-node-title"
                     text-anchor="middle"
                     x="0"
-                    y={node.subY}
-                  >{node.sub}</text>
-                )}
-              </g>
-            ))}
-          </svg>
+                    y={node.titleY}
+                  >{node.titleLines.map((line, lineIndex) => <tspan x="0" dy={lineIndex === 0 ? 0 : node.lineHeight}>{line}</tspan>)}</text>
+                  {node.sub && (
+                    <text
+                      class="arch-node-sub"
+                      text-anchor="middle"
+                      x="0"
+                      y={node.subY}
+                    >{node.sub}</text>
+                  )}
+                </g>
+              ))}
+            </svg>
+          ))}
         </div>
 
         <div class="px-4 pb-4 pt-2 sm:px-5 sm:pb-5">
@@ -244,7 +356,7 @@ const diagrams = architectures.map((architecture, index) => {
         <div class="border-t border-border px-4 py-3.5 sm:px-5">
           <ul class="flex flex-wrap gap-1.5" aria-label="Tecnologías">
             {diagram.chips.map((chip) => (
-              <li class="rounded-lg border border-border bg-surface-2 px-2 py-1 font-mono text-[11px] leading-none text-muted">
+              <li class="rounded-lg border border-border bg-surface-2 px-2 py-1 font-mono text-xs leading-snug text-muted">
                 {chip}
               </li>
             ))}
@@ -265,6 +377,29 @@ const diagrams = architectures.map((architecture, index) => {
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
     const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-arch-panel]"));
     const tablist = root.querySelector<HTMLElement>('[role="tablist"]');
+    const desktopQuery = window.matchMedia("(min-width: 640px)");
+
+    // La variante oculta queda fuera del árbol de accesibilidad y del orden de tabulación.
+    const syncVariantAccessibility = () => {
+      const desktopActive = desktopQuery.matches;
+
+      root
+        .querySelectorAll<SVGSVGElement>("[data-arch-variant]")
+        .forEach((svg) => {
+          const isDesktop = svg.dataset.archVariant === "desktop";
+          const isActive = isDesktop === desktopActive;
+
+          if (isActive) {
+            svg.removeAttribute("aria-hidden");
+          } else {
+            svg.setAttribute("aria-hidden", "true");
+          }
+
+          svg.querySelectorAll<SVGGElement>(".arch-node").forEach((node) => {
+            node.setAttribute("tabindex", isActive ? "0" : "-1");
+          });
+        });
+    };
 
     const activateNode = (panel: HTMLElement, requestedNodeId: string) => {
       const nodes = Array.from(panel.querySelectorAll<SVGGElement>(".arch-node"));
@@ -280,7 +415,7 @@ const diagrams = architectures.map((architecture, index) => {
       const activeNodeId = activeNode.dataset.nodeId;
 
       nodes.forEach((node) => {
-        const isActive = node === activeNode;
+        const isActive = node.dataset.nodeId === activeNodeId;
 
         node.classList.toggle("is-active", isActive);
         node.setAttribute("aria-pressed", String(isActive));
@@ -376,6 +511,9 @@ const diagrams = architectures.map((architecture, index) => {
       const nextTabId = tabs[nextIndex]?.dataset.archTab;
       if (nextTabId) activateTab(nextTabId, true);
     });
+
+    syncVariantAccessibility();
+    desktopQuery.addEventListener("change", syncVariantAccessibility);
   })();
 </script>
 
@@ -435,6 +573,18 @@ const diagrams = architectures.map((architecture, index) => {
     fill: var(--color-muted);
     pointer-events: none;
     user-select: none;
+  }
+
+  /* Variante móvil: 15.5 y 14.5 unidades sobre un viewBox de 360px de ancho
+     rinden ~13.5px y ~12.6px reales en un viewport de 375px. */
+  .arch-svg--mobile .arch-node-title {
+    font-size: 15.5px;
+    letter-spacing: -0.2px;
+  }
+
+  .arch-svg--mobile .arch-node-sub {
+    font-size: 14.5px;
+    letter-spacing: -0.3px;
   }
 
   .arch-edge,

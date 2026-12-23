@@ -8,11 +8,18 @@ export interface ArchitectureNode {
   detalle: string;
   x: number;
   y: number;
+  xm: number;
+  ym: number;
 }
 
 export interface ArchitectureEdge {
   de: string;
   a: string;
+}
+
+export interface MobileViewBox {
+  ancho: number;
+  alto: number;
 }
 
 export interface Architecture {
@@ -22,6 +29,7 @@ export interface Architecture {
   nodos: ArchitectureNode[];
   aristas: ArchitectureEdge[];
   chips: string[];
+  viewBoxMovil: MobileViewBox;
 }
 
 export const layerColors: Record<ArchitectureLayer, string> = {
@@ -36,6 +44,7 @@ export const architectures: Architecture[] = [
     id: "convalidaciones",
     tab: "Convalidaciones",
     titulo: "Sistema de Convalidaciones Académicas",
+    viewBoxMovil: { ancho: 360, alto: 420 },
     nodos: [
       {
         id: "frontend",
@@ -44,6 +53,8 @@ export const architectures: Architecture[] = [
         detalle: "Interfaz web para el seguimiento de solicitudes de convalidación.",
         x: 100,
         y: 180,
+        xm: 180,
+        ym: 76,
       },
       {
         id: "api",
@@ -54,6 +65,8 @@ export const architectures: Architecture[] = [
           "API REST: reglas de negocio y coordinación entre la interfaz, la base de datos y la IA.",
         x: 320,
         y: 180,
+        xm: 180,
+        ym: 210,
       },
       {
         id: "bd",
@@ -62,6 +75,8 @@ export const architectures: Architecture[] = [
         detalle: "Base de datos relacional de las solicitudes.",
         x: 540,
         y: 48,
+        xm: 60,
+        ym: 344,
       },
       {
         id: "gemini",
@@ -70,6 +85,8 @@ export const architectures: Architecture[] = [
         detalle: "Asiste en el procesamiento y validación de información.",
         x: 540,
         y: 180,
+        xm: 180,
+        ym: 344,
       },
       {
         id: "ollama",
@@ -80,6 +97,8 @@ export const architectures: Architecture[] = [
           "Modelo local que asiste en el procesamiento y validación de información.",
         x: 540,
         y: 312,
+        xm: 300,
+        ym: 344,
       },
     ],
     aristas: [
@@ -104,6 +123,7 @@ export const architectures: Architecture[] = [
     id: "cronicas",
     tab: "Crónicas de Resistencia",
     titulo: "Crónicas de Resistencia",
+    viewBoxMovil: { ancho: 360, alto: 300 },
     nodos: [
       {
         id: "frontend",
@@ -112,6 +132,8 @@ export const architectures: Architecture[] = [
         detalle: "Interfaz del juego de preguntas y respuestas usada en aula.",
         x: 100,
         y: 180,
+        xm: 180,
+        ym: 50,
       },
       {
         id: "api",
@@ -121,6 +143,8 @@ export const architectures: Architecture[] = [
         detalle: "Backend que sostiene la dinámica de preguntas.",
         x: 320,
         y: 180,
+        xm: 180,
+        ym: 150,
       },
       {
         id: "bd",
@@ -129,6 +153,8 @@ export const architectures: Architecture[] = [
         detalle: "Persistencia de los datos de la aplicación.",
         x: 540,
         y: 180,
+        xm: 180,
+        ym: 250,
       },
     ],
     aristas: [
