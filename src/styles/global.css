@@ -1,249 +1,137 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
 
-/* ============================================
-   RESET GENERAL
-   ============================================ */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@theme {
+  /* Colores */
+  --color-bg: #0a0e14;
+  --color-surface: #0f1520;
+  --color-surface-2: #141c2b;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-text: #e6edf3;
+  --color-muted: #8b98a9;
+  --color-accent: #22d3ee;
+  --color-accent-2: #818cf8;
+  --color-success: #34d399;
+  --color-warn: #fbbf24;
+
+  /* Fuentes */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-/* ============================================
-   CONFIGURACIÓN BODY
-   ============================================ */
-body {
-  font-family: 'Poppins', sans-serif;
-  line-height: 1.6;
-  background: #0a0a0a;
-  color: #eaeaea;
-  scroll-behavior: smooth;
-  /* Evitar scroll cuando el splash está activo */
-  overflow-x: hidden;
-}
-
-/* Bloquear scroll cuando el splash está visible */
-body:has(#intro-splash) {
-  overflow: hidden;
-}
-
-/* ============================================
-   NAVBAR - CONFIGURACIÓN PRINCIPAL
-   ============================================ */
-.navbar-personalizada {
-  background: linear-gradient(90deg, #0d0d0d, #1a1a1a);
-  padding: 1rem 0;
-  border-bottom: 2px solid #00f7ff;
-  box-shadow: 0 0 15px rgba(0, 247, 255, 0.3);
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-}
-
-.nav-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-/* ============================================
-   NAVBAR - LOGO/MARCA
-   ============================================ */
-.navbar-brand {
-  color: #ffffff;
-  font-weight: bold;
-  font-size: 1.5rem;
-  text-decoration: none;
-  transition: all 0.3s ease;
-}
-
-.navbar-brand:hover {
-  color: #00f7ff;
-  text-shadow: 0 0 8px #00f7ff;
-}
-
-/* ============================================
-   NAVBAR - MENÚ DESKTOP
-   ============================================ */
-.nav-menu {
-  display: flex;
-}
-
-.nav-list {
-  display: flex;
-  gap: 2rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.nav-link {
-  color: #e0e0e0;
-  font-weight: 500;
-  font-size: 1rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  transition: all 0.3s ease-in-out;
-  position: relative;
-  padding: 0.5rem 0;
-  text-decoration: none;
-}
-
-/* Efecto de línea animada al hacer hover */
-.nav-link::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0%;
-  height: 2px;
-  background: #00f7ff;
-  transition: width 0.3s ease-in-out;
-  box-shadow: 0 0 8px #00f7ff;
-}
-
-.nav-link:hover::after {
-  width: 100%;
-}
-
-.nav-link:hover {
-  color: #00f7ff;
-  text-shadow: 0 0 8px #00f7ff;
-}
-
-/* ============================================
-   NAVBAR - BOTÓN MÓVIL
-   ============================================ */
-.mobile-menu-button {
-  display: none; /* Oculto por defecto en desktop */
-  background: #ffffff;
-  border: none;
-  padding: 0.5rem;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: background 0.3s ease;
-}
-
-.mobile-menu-button:hover {
-  background: #00f7ff;
-}
-
-.menu-icon {
-  width: 24px;
-  height: 24px;
-  color: #000000;
-}
-
-/* ============================================
-   NAVBAR - MENÚ MÓVIL
-   ============================================ */
-.nav-menu-mobile {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  background: linear-gradient(180deg, #0d0d0d, #1a1a1a);
-  border-top: 1px solid #00f7ff;
-  box-shadow: 0 10px 20px rgba(0, 247, 255, 0.2);
-  transition: all 0.3s ease-in-out;
-  overflow: hidden;
-  max-height: 500px;
-}
-
-.nav-menu-mobile.hidden {
-  max-height: 0;
-  border-top: none;
-  box-shadow: none;
-}
-
-.nav-list-mobile {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.nav-link-mobile {
-  display: block;
-  color: #e0e0e0;
-  font-weight: 500;
-  font-size: 1rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  padding: 1rem 2rem;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(0, 247, 255, 0.1);
-  transition: all 0.3s ease;
-}
-
-.nav-link-mobile:hover {
-  background: rgba(0, 247, 255, 0.1);
-  color: #00f7ff;
-  padding-left: 2.5rem;
-}
-
-.nav-link-mobile:last-child {
-  border-bottom: none;
-}
-
-/* ============================================
-   FOOTER
-   ============================================ */
-.site-footer {
-  background: #0d0d0d;
-  color: #bbb;
-  text-align: center;
-  padding: 2rem;
-  border-top: 2px solid #00f7ff;
-  box-shadow: 0 -5px 15px rgba(0, 247, 255, 0.2);
-  margin-top: auto;
-}
-
-/* ============================================
-   UTILIDADES GENERALES
-   ============================================ */
-.hidden {
-  display: none;
-}
-
-/* ============================================
-   RESPONSIVE - TABLET Y MÓVIL
-   ============================================ */
-@media (max-width: 768px) {
-  /* Ajustar padding del contenedor */
-  .nav-container {
-    padding: 0 1rem;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-bg);
+    color-scheme: dark;
   }
-  
-  /* Mostrar botón móvil */
-  .mobile-menu-button {
-    display: block;
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-bg);
+    background-image:
+      radial-gradient(ellipse 70% 420px at 50% 0%, rgba(34, 211, 238, 0.08), transparent 72%),
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 48px 48px, 48px 48px;
+    background-position: center top, center top, center top;
+    background-repeat: no-repeat, repeat, repeat;
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-  
-  /* Ocultar menú desktop */
-  .nav-menu {
-    display: none;
+
+  *,
+  *::before,
+  *::after {
+    border-color: var(--color-border);
   }
-  
-  /* Ajustar tamaño del logo */
-  .navbar-brand {
-    font-size: 1.25rem;
+
+  section[id] {
+    scroll-margin-top: 2rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: rgba(34, 211, 238, 0.28);
+    color: var(--color-text);
   }
 }
 
-/* ============================================
-   RESPONSIVE - MÓVIL PEQUEÑO
-   ============================================ */
-@media (max-width: 480px) {
-  .navbar-brand {
-    font-size: 1.1rem;
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
-  
-  .nav-link-mobile {
-    font-size: 0.9rem;
-    padding: 0.875rem 1.5rem;
+
+  .section {
+    @apply py-14 sm:py-20;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent;
+  }
+
+  .section-title {
+    @apply font-sans font-semibold tracking-tight text-text;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 60;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 0.75rem;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 500ms ease,
+      transform 500ms ease;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

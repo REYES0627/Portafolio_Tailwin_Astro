@@ -1,0 +1,77 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
+<section id="sobre-mi" class="section container-page">
+  <p class="eyebrow">SOBRE MÍ</p>
+  <h2 class="section-title mt-3 text-3xl sm:text-4xl">Sobre mí</h2>
+
+  <div
+    class="mt-10 grid gap-10 md:grid-cols-[280px_minmax(0,1fr)] md:items-start md:gap-12"
+  >
+    <div class="w-full max-w-[280px]">
+      <img
+        src="/img/Perfil.jpeg"
+        alt="Foto de Jeampier Reyes"
+        width="468"
+        height="476"
+        decoding="async"
+        class="block h-auto w-full rounded-2xl border border-border object-cover"
+      />
+    </div>
+
+    <p class="max-w-3xl text-base leading-relaxed text-muted sm:text-lg">
+      Soy estudiante de 6.° ciclo de Ingeniería de Sistemas e Informática en la Universidad Continental (Huancayo, Perú). Me enfoco en el desarrollo de aplicaciones web (frontend y backend), diseño e integración de APIs y gestión de bases de datos relacionales. Me gusta llevar ideas desde el levantamiento de requerimientos hasta un producto funcional, incluyendo la integración de herramientas de inteligencia artificial cuando aportan valor real.
+    </p>
+  </div>
+
+  <div class="mt-10 grid gap-5 lg:grid-cols-3">
+    <article class="reveal rounded-xl border border-border bg-surface p-5 sm:p-6">
+      <div
+        class="inline-flex size-9 items-center justify-center rounded-lg border border-border bg-surface-2 text-accent"
+      >
+        <Icon name="lucide:graduation-cap" class="size-4" aria-hidden="true" />
+      </div>
+      <h3 class="mt-4 text-base font-semibold tracking-tight text-text">Carrera</h3>
+      <p class="mt-2 text-sm leading-relaxed text-text/85">
+        Ingeniería de Sistemas e Informática — Universidad Continental (6.° ciclo, ingreso 2024).
+      </p>
+      <p class="mt-3 text-xs leading-relaxed text-muted">
+        Cursos relevantes: Desarrollo de Aplicaciones Web, Bases de Datos I y II, Análisis y Diseño de Software, Estructura de Datos.
+      </p>
+    </article>
+
+    <article class="reveal rounded-xl border border-border bg-surface p-5 sm:p-6">
+      <div
+        class="inline-flex size-9 items-center justify-center rounded-lg border border-border bg-surface-2 text-accent"
+      >
+        <Icon name="lucide:award" class="size-4" aria-hidden="true" />
+      </div>
+      <h3 class="mt-4 text-base font-semibold tracking-tight text-text">
+        Certificados oficiales
+      </h3>
+      <ul
+        class="mt-3 list-disc space-y-2.5 pl-4 text-sm leading-relaxed text-text/85 marker:text-accent/70"
+      >
+        <li>
+          Data Analytics para los Negocios — Wichay, Hub de Emprendimiento e Innovación (Universidad Continental) · Ene–Feb 2026 · 20 horas académicas
+        </li>
+        <li>
+          Aplicando Inteligencia Artificial para los Negocios — Growth Center Continental (Universidad Continental) · Ene–Feb 2025 · 24 horas académicas · Calificación 19/20
+        </li>
+      </ul>
+    </article>
+
+    <article class="reveal rounded-xl border border-border bg-surface p-5 sm:p-6">
+      <div
+        class="inline-flex size-9 items-center justify-center rounded-lg border border-border bg-surface-2 text-accent"
+      >
+        <Icon name="lucide:target" class="size-4" aria-hidden="true" />
+      </div>
+      <h3 class="mt-4 text-base font-semibold tracking-tight text-text">Enfoque actual</h3>
+      <p class="mt-2 text-sm leading-relaxed text-text/85">
+        Preparándome para mis primeras prácticas preprofesionales en desarrollo web, software o bases de datos.
+      </p>
+    </article>
+  </div>
+</section>

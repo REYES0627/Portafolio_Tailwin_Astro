@@ -1,0 +1,240 @@
+---
+import { Icon } from "astro-icon/components";
+import { site } from "../data/site";
+
+const navItems = [
+  { href: "#inicio", label: "Inicio" },
+  { href: "#sobre-mi", label: "Sobre mí" },
+  { href: "#proyectos", label: "Proyectos" },
+  { href: "#habilidades", label: "Habilidades" },
+  { href: "#contacto", label: "Contacto" },
+];
+
+const navLinkBase =
+  "rounded-lg text-sm font-medium text-muted transition-colors hover:text-text [&.is-active]:text-accent";
+---
+
+<header
+  data-site-header
+  class="fixed inset-x-0 top-0 z-40 border-b border-border bg-bg/80 backdrop-blur-md"
+>
+  <div class="container-page flex h-16 items-center justify-between gap-4">
+    <a
+      href="#inicio"
+      class="inline-flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-tight text-text"
+    >
+      <span class="size-2 rounded-full bg-accent" aria-hidden="true"></span>
+      {site.nombre}
+    </a>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <nav class="hidden items-center gap-0.5 md:flex" aria-label="Navegación principal">
+        {
+          navItems.map((item) => (
+            <a
+              href={item.href}
+              data-nav-link
+              class:list={[navLinkBase, "px-3 py-2", { "is-active": item.href === "#inicio" }]}
+              aria-current={item.href === "#inicio" ? "location" : undefined}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <a
+        href={site.cv}
+        download
+        class="hidden items-center gap-1.5 rounded-xl border border-border bg-surface px-3.5 py-2 text-sm font-medium text-text transition-colors hover:border-accent/40 hover:bg-surface-2 sm:inline-flex"
+      >
+        <Icon name="lucide:download" class="size-4" aria-hidden="true" />
+        CV
+      </a>
+
+      <button
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="menu-movil"
+        aria-label="Abrir menú"
+        class="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-surface text-text transition-colors hover:border-accent/40 hover:bg-surface-2 md:hidden"
+      >
+        <span data-menu-icon="open" class="inline-flex">
+          <Icon name="lucide:menu" class="size-5" aria-hidden="true" />
+        </span>
+        <span data-menu-icon="close" class="hidden">
+          <Icon name="lucide:x" class="size-5" aria-hidden="true" />
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div id="menu-movil" data-mobile-menu class="border-t border-border md:hidden" hidden>
+    <nav class="container-page flex flex-col py-3" aria-label="Navegación móvil">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            data-nav-link
+            class:list={[
+              navLinkBase,
+              "px-0 py-2.5",
+              { "is-active": item.href === "#inicio" },
+            ]}
+            aria-current={item.href === "#inicio" ? "location" : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href={site.cv}
+        download
+        class="mt-2 inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm font-medium text-text transition-colors hover:border-accent/40 hover:bg-surface-2"
+      >
+        <Icon name="lucide:download" class="size-4" aria-hidden="true" />
+        CV
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  (() => {
+    const header = document.querySelector<HTMLElement>("[data-site-header]");
+    if (!header) return;
+
+    const toggle = header.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+    const panel = header.querySelector<HTMLElement>("[data-mobile-menu]");
+    const iconOpen = header.querySelector<HTMLElement>('[data-menu-icon="open"]');
+    const iconClose = header.querySelector<HTMLElement>('[data-menu-icon="close"]');
+    const navLinks = Array.from(
+      header.querySelectorAll<HTMLAnchorElement>("[data-nav-link]")
+    );
+
+    const setMenuOpen = (open: boolean) => {
+      if (!toggle || !panel) return;
+
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+      panel.hidden = !open;
+      iconOpen?.classList.toggle("hidden", open);
+      iconClose?.classList.toggle("hidden", !open);
+    };
+
+    toggle?.addEventListener("click", () => {
+      setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    panel?.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
+      link.addEventListener("click", () => setMenuOpen(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") {
+        setMenuOpen(false);
+        toggle.focus();
+      }
+    });
+
+    const desktopQuery = window.matchMedia("(min-width: 768px)");
+    desktopQuery.addEventListener("change", (event) => {
+      if (event.matches) setMenuOpen(false);
+    });
+
+    const sectionIds = ["inicio", "sobre-mi", "proyectos", "habilidades", "contacto"];
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null);
+
+    const setActiveLink = (activeId: string) => {
+      navLinks.forEach((link) => {
+        const isActive = link.getAttribute("href") === `#${activeId}`;
+
+        link.classList.toggle("is-active", isActive);
+
+        if (isActive) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    if (sections.length > 0 && "IntersectionObserver" in window) {
+      const visibleIds = new Set<string>();
+      let currentId = "inicio";
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              visibleIds.add(entry.target.id);
+            } else {
+              visibleIds.delete(entry.target.id);
+            }
+          });
+
+          const activeId =
+            window.scrollY < 40
+              ? "inicio"
+              : (sectionIds.find((id) => visibleIds.has(id)) ?? currentId);
+
+          if (activeId !== currentId) {
+            currentId = activeId;
+            setActiveLink(activeId);
+          }
+        },
+        { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
+      );
+
+      // Al hacer clic en un enlace, resalta el destino de inmediato; el observer
+      // confirma el enlace activo cuando termina el desplazamiento.
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          const targetId = link.getAttribute("href")?.slice(1);
+          if (!targetId || !sectionIds.includes(targetId)) return;
+
+          currentId = targetId;
+          setActiveLink(targetId);
+        });
+      });
+
+      const lastSectionId = sectionIds[sectionIds.length - 1];
+
+      const syncActiveAtBottom = () => {
+        if (!lastSectionId) return;
+
+        const atBottom =
+          window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 2;
+
+        if (atBottom && currentId !== lastSectionId) {
+          currentId = lastSectionId;
+          setActiveLink(lastSectionId);
+        }
+      };
+
+      sections.forEach((section) => observer.observe(section));
+      syncActiveAtBottom();
+
+      let scrollTicking = false;
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (scrollTicking) return;
+
+          scrollTicking = true;
+
+          window.requestAnimationFrame(() => {
+            scrollTicking = false;
+            syncActiveAtBottom();
+          });
+        },
+        { passive: true }
+      );
+    }
+  })();
+</script>

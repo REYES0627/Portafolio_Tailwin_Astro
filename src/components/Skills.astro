@@ -1,0 +1,40 @@
+---
+import { Icon } from "astro-icon/components";
+import { skillCategories } from "../data/skills";
+---
+
+<section id="habilidades" class="section container-page">
+  <p class="eyebrow">HABILIDADES</p>
+  <h2 class="section-title mt-3 text-3xl sm:text-4xl">Habilidades</h2>
+  <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+    Tecnologías y herramientas con las que trabajo.
+  </p>
+
+  <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      skillCategories.map((category) => (
+        <article class="reveal flex h-full flex-col rounded-xl border border-border bg-surface p-5 sm:p-6">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-2 text-accent">
+              <Icon name={category.icono} class="size-4" aria-hidden="true" />
+            </span>
+            <h3 class="text-base font-semibold tracking-tight text-text">
+              {category.titulo}
+            </h3>
+          </div>
+
+          <ul
+            class="mt-4 flex flex-wrap gap-2"
+            aria-label={`Habilidades de ${category.titulo}`}
+          >
+            {category.habilidades.map((habilidad) => (
+              <li class="inline-flex max-w-full items-center break-words rounded-lg border border-border bg-surface-2 px-2.5 py-1 font-mono text-xs leading-snug text-muted transition-colors hover:border-accent/40 hover:text-text">
+                {habilidad}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+</section>

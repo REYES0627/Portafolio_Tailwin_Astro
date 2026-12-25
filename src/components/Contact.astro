@@ -1,0 +1,219 @@
+---
+import { Icon } from "astro-icon/components";
+import { site } from "../data/site";
+
+const whatsappMessage = "Hola Jeampier, vi tu portafolio y me gustaría conversar.";
+const whatsappUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(whatsappMessage)}`;
+const linkedinDisplay = site.linkedin
+  .replace(/^https?:\/\/(www\.)?/, "")
+  .replace(/\/$/, "");
+const githubDisplay = "github.com/REYES0627";
+
+const cardClass =
+  "reveal flex flex-col rounded-xl border border-border bg-surface p-5 sm:p-6";
+const linkCardClass =
+  "reveal group flex flex-col rounded-xl border border-border bg-surface p-5 transition-colors hover:border-accent/30 sm:p-6";
+const labelClass =
+  "font-mono text-xs font-medium uppercase tracking-[0.16em] text-muted";
+const valueClass =
+  "mt-4 text-sm font-medium text-text transition-colors group-hover:text-accent sm:text-base";
+---
+
+<section id="contacto" data-contact-section class="section container-page">
+  <p class="eyebrow">CONTACTO</p>
+  <h2 class="section-title mt-3 text-3xl sm:text-4xl">¿Conversamos?</h2>
+  <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+    Estoy disponible para oportunidades de prácticas preprofesionales y colaboraciones en desarrollo web o software.
+  </p>
+
+  <div class="mt-10 grid gap-4 sm:grid-cols-2">
+    <!-- Correo -->
+    <article class={cardClass}>
+      <div class="flex items-center gap-2.5">
+        <Icon name="lucide:mail" class="size-4 text-accent" aria-hidden="true" />
+        <h3 class={labelClass}>Correo</h3>
+      </div>
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <a
+          href={`mailto:${site.email}`}
+          class="break-all text-sm font-medium text-text underline-offset-4 transition-colors hover:text-accent hover:underline sm:text-base"
+        >
+          {site.email}
+        </a>
+        <button
+          type="button"
+          data-copy-email
+          data-email={site.email}
+          class="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-border bg-surface-2 px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-accent/40 hover:text-text"
+        >
+          <span data-copy-icon="copy" class="inline-flex">
+            <Icon name="lucide:copy" class="size-3.5" aria-hidden="true" />
+          </span>
+          <span data-copy-icon="check" class="hidden">
+            <Icon name="lucide:check" class="size-3.5 text-success" aria-hidden="true" />
+          </span>
+          <span data-copy-label aria-live="polite" aria-atomic="true">Copiar</span>
+        </button>
+      </div>
+    </article>
+
+    <!-- WhatsApp -->
+    <a
+      href={whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class={linkCardClass}
+    >
+      <span class="flex items-center gap-2.5">
+        <Icon name="simple-icons:whatsapp" class="size-4 text-accent" aria-hidden="true" />
+        <span class={labelClass}>WhatsApp</span>
+      </span>
+      <span class={valueClass}>{site.whatsappMostrar}</span>
+    </a>
+
+    <!-- GitHub -->
+    <a
+      href={site.github}
+      target="_blank"
+      rel="noopener noreferrer"
+      class={linkCardClass}
+    >
+      <span class="flex items-center gap-2.5">
+        <Icon name="simple-icons:github" class="size-4 text-accent" aria-hidden="true" />
+        <span class={labelClass}>GitHub</span>
+      </span>
+      <span class={valueClass}>{githubDisplay}</span>
+    </a>
+
+    {
+      site.linkedin && (
+        <a
+          href={site.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class={linkCardClass}
+        >
+          <span class="flex items-center gap-2.5">
+            <Icon
+              name="simple-icons:linkedin"
+              class="size-4 text-accent"
+              aria-hidden="true"
+            />
+            <span class={labelClass}>LinkedIn</span>
+          </span>
+          <span class={`${valueClass} break-all`}>{linkedinDisplay}</span>
+        </a>
+      )
+    }
+
+    <!-- Ubicación -->
+    <div class={cardClass}>
+      <div class="flex items-center gap-2.5">
+        <Icon name="lucide:map-pin" class="size-4 text-accent" aria-hidden="true" />
+        <h3 class={labelClass}>Ubicación</h3>
+      </div>
+      <p class="mt-4 text-sm font-medium text-text sm:text-base">{site.ubicacion}</p>
+    </div>
+  </div>
+
+  <!-- Currículum -->
+  <a
+    href={site.cv}
+    download
+    class="reveal group mt-4 flex items-center justify-between gap-4 rounded-xl border border-accent/30 bg-surface p-5 transition-colors hover:border-accent/60 hover:bg-surface-2 sm:p-6"
+  >
+    <span class="flex items-center gap-3">
+      <span
+        class="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-bg"
+      >
+        <Icon name="lucide:download" class="size-4" aria-hidden="true" />
+      </span>
+      <span class="flex flex-col gap-1">
+        <span class={labelClass}>Currículum</span>
+        <span class="text-base font-semibold tracking-tight text-text">
+          Descargar CV (PDF)
+        </span>
+      </span>
+    </span>
+    <Icon name="lucide:arrow-right" class="size-4 shrink-0 text-accent" aria-hidden="true" />
+  </a>
+</section>
+
+<script>
+  (() => {
+    const section = document.querySelector<HTMLElement>("[data-contact-section]");
+    if (!section) return;
+
+    const copyButton = section.querySelector<HTMLButtonElement>("[data-copy-email]");
+    if (!copyButton) return;
+
+    const email = copyButton.dataset.email ?? "";
+    const label = copyButton.querySelector<HTMLElement>("[data-copy-label]");
+    const iconCopy = copyButton.querySelector<HTMLElement>('[data-copy-icon="copy"]');
+    const iconCheck = copyButton.querySelector<HTMLElement>('[data-copy-icon="check"]');
+
+    const copyText = async (text: string): Promise<boolean> => {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          // Continúa con el método de respaldo.
+        }
+      }
+
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.top = "0";
+      textarea.style.left = "-9999px";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      textarea.setSelectionRange(0, textarea.value.length);
+
+      let copied = false;
+
+      try {
+        copied = document.execCommand("copy");
+      } catch {
+        copied = false;
+      }
+
+      document.body.removeChild(textarea);
+      copyButton.focus({ preventScroll: true });
+      return copied;
+    };
+
+    const showCopiedState = () => {
+      if (label) label.textContent = "Copiado";
+      iconCopy?.classList.add("hidden");
+      iconCheck?.classList.remove("hidden");
+    };
+
+    const showDefaultState = () => {
+      if (label) label.textContent = "Copiar";
+      iconCopy?.classList.remove("hidden");
+      iconCheck?.classList.add("hidden");
+    };
+
+    let resetTimer: number | undefined;
+
+    copyButton.addEventListener("click", async () => {
+      const copied = await copyText(email);
+      if (!copied) return;
+
+      showCopiedState();
+
+      if (resetTimer !== undefined) {
+        window.clearTimeout(resetTimer);
+      }
+
+      resetTimer = window.setTimeout(() => {
+        showDefaultState();
+        resetTimer = undefined;
+      }, 2000);
+    });
+  })();
+</script>

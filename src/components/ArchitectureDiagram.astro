@@ -1,0 +1,644 @@
+---
+import { architectures, layerColors } from "../data/architectures";
+import type { Architecture, ArchitectureNode } from "../data/architectures";
+
+const DEFAULT_NODE_ID = "api";
+
+// Métricas de la variante escritorio (viewBox 640x360)
+const NODE_WIDTH = 184;
+const NODE_HEIGHT = 72;
+const NODE_RADIUS = 12;
+const LINE_HEIGHT = 22;
+const ARROW_LENGTH = 10;
+const ARROW_HALF_HEIGHT = 4.5;
+
+// Métricas de la variante móvil (viewBox 360 de ancho)
+const MOBILE_NODE_HEIGHT = 64;
+const MOBILE_NARROW_WIDTH = 108;
+const MOBILE_WIDE_WIDTH = 200;
+const MOBILE_LINE_HEIGHT = 18;
+
+type VariantKind = "mobile" | "desktop";
+
+const wrapTitle = (title: string, maxChars = 17): string[] => {
+  if (title.length <= maxChars) return [title];
+
+  if (title.includes(" / ")) {
+    const [head, ...tail] = title.split(" / ");
+    return [`${head} /`, ...wrapTitle(tail.join(" / "), maxChars)];
+  }
+
+  const lines: string[] = [""];
+
+  title.split(" ").forEach((word) => {
+    const current = lines[lines.length - 1];
+
+    if (current && `${current} ${word}`.length > maxChars) {
+      lines.push(word);
+    } else {
+      lines[lines.length - 1] = current ? `${current} ${word}` : word;
+    }
+  });
+
+  return lines;
+};
+
+const wrapMobileTitle = (title: string): string[] => {
+  if (title.includes(" / ")) {
+    const [head, ...tail] = title.split(" / ");
+    return [`${head} /`, tail.join(" / ")];
+  }
+
+  return [title];
+};
+
+const getDesktopEdgeGeometry = (from: ArchitectureNode, to: ArchitectureNode) => {
+  const startX = from.x + NODE_WIDTH / 2;
+  const startY = from.y;
+  const endX = to.x - NODE_WIDTH / 2 - ARROW_LENGTH;
+  const endY = to.y;
+  const midX = (startX + endX) / 2;
+  const tipX = to.x - NODE_WIDTH / 2;
+
+  return {
+    line: `M ${startX} ${startY} C ${midX} ${startY} ${midX} ${endY} ${endX} ${endY}`,
+    arrow: `M ${tipX} ${endY} L ${endX} ${endY - ARROW_HALF_HEIGHT} L ${endX} ${endY + ARROW_HALF_HEIGHT} Z`,
+  };
+};
+
+const getMobileEdgeGeometry = (from: ArchitectureNode, to: ArchitectureNode) => {
+  const startX = from.xm;
+  const startY = from.ym + MOBILE_NODE_HEIGHT / 2;
+  const tipX = to.xm;
+  const tipY = to.ym - MOBILE_NODE_HEIGHT / 2;
+  const endY = tipY - ARROW_LENGTH;
+  const midY = (startY + endY) / 2;
+
+  return {
+    line: `M ${startX} ${startY} C ${startX} ${midY} ${tipX} ${midY} ${tipX} ${endY}`,
+    arrow: `M ${tipX} ${tipY} L ${tipX - ARROW_HALF_HEIGHT} ${endY} L ${tipX + ARROW_HALF_HEIGHT} ${endY} Z`,
+  };
+};
+
+const buildNode = (node: ArchitectureNode, kind: VariantKind, width: number) => {
+  const titleLines = kind === "mobile" ? wrapMobileTitle(node.titulo) : wrapTitle(node.titulo);
+  const hasSub = Boolean(node.sub);
+  const twoLines = titleLines.length > 1;
+
+  let titleY: number;
+  let subY: number;
+
+  if (kind === "mobile") {
+    if (twoLines) {
+      titleY = hasSub ? -14 : -5;
+      subY = hasSub ? 23 : 14;
+    } else {
+      titleY = hasSub ? -6 : 5.5;
+      subY = 14;
+    }
+  } else {
+    titleY = twoLines ? (hasSub ? -13 : -6) : hasSub ? -5 : 7;
+    subY = twoLines ? 24 : 15;
+  }
+
+  return {
+    ...node,
+    x: kind === "mobile" ? node.xm : node.x,
+    y: kind === "mobile" ? node.ym : node.y,
+    width,
+    height: kind === "mobile" ? MOBILE_NODE_HEIGHT : NODE_HEIGHT,
+    titleLines,
+    lineHeight: kind === "mobile" ? MOBILE_LINE_HEIGHT : LINE_HEIGHT,
+    titleY,
+    subY,
+    color: layerColors[node.capa],
+  };
+};
+
+const buildEdges = (
+  architecture: Architecture,
+  kind: VariantKind,
+  activeNodeId: string
+) =>
+  architecture.aristas.flatMap((edge) => {
+    const from = architecture.nodos.find((node) => node.id === edge.de);
+    const to = architecture.nodos.find((node) => node.id === edge.a);
+
+    if (!from || !to) return [];
+
+    const geometry =
+      kind === "mobile"
+        ? getMobileEdgeGeometry(from, to)
+        : getDesktopEdgeGeometry(from, to);
+
+    return [
+      {
+        ...edge,
+        ...geometry,
+        active: edge.de === activeNodeId || edge.a === activeNodeId,
+      },
+    ];
+  });
+
+const diagrams = architectures.map((architecture, index) => {
+  const defaultNode =
+    architecture.nodos.find((node) => node.id === DEFAULT_NODE_ID) ??
+    architecture.nodos[0];
+  const defaultColor = layerColors[defaultNode.capa];
+
+  // En móvil, los nodos que comparten fila (mismo ym) usan el ancho angosto.
+  const rowCounts = new Map<number, number>();
+  architecture.nodos.forEach((node) => {
+    rowCounts.set(node.ym, (rowCounts.get(node.ym) ?? 0) + 1);
+  });
+
+  const mobileNodes = architecture.nodos.map((node) =>
+    buildNode(
+      node,
+      "mobile",
+      (rowCounts.get(node.ym) ?? 0) > 1 ? MOBILE_NARROW_WIDTH : MOBILE_WIDE_WIDTH
+    )
+  );
+  const desktopNodes = architecture.nodos.map((node) =>
+    buildNode(node, "desktop", NODE_WIDTH)
+  );
+
+  const variants = [
+    {
+      kind: "mobile" as const,
+      viewBox: `0 0 ${architecture.viewBoxMovil.ancho} ${architecture.viewBoxMovil.alto}`,
+      svgClass: "arch-svg arch-svg--mobile block h-auto w-full sm:hidden",
+      defaultHidden: false,
+      initialTabIndex: 0,
+      nodes: mobileNodes,
+      edges: buildEdges(architecture, "mobile", defaultNode.id),
+    },
+    {
+      kind: "desktop" as const,
+      viewBox: "0 0 640 360",
+      svgClass: "arch-svg arch-svg--desktop hidden h-auto w-full sm:block",
+      defaultHidden: true,
+      initialTabIndex: -1,
+      nodes: desktopNodes,
+      edges: buildEdges(architecture, "desktop", defaultNode.id),
+    },
+  ].map((variant) => ({
+    ...variant,
+    nodes: variant.nodes.map((node) => ({
+      ...node,
+      active: node.id === defaultNode.id,
+    })),
+  }));
+
+  return {
+    id: architecture.id,
+    tab: architecture.tab,
+    titulo: architecture.titulo,
+    chips: architecture.chips,
+    defaultNode,
+    defaultColor,
+    isFirst: index === 0,
+    variants,
+  };
+});
+---
+
+<div
+  class="overflow-hidden rounded-xl border border-border bg-surface shadow-sm"
+  data-architecture-diagram
+>
+  <!-- Barra superior tipo ventana -->
+  <div
+    class="flex flex-wrap items-center justify-between gap-2 border-b border-border px-3 py-2.5 sm:px-4"
+  >
+    <div class="flex items-center gap-1.5" aria-hidden="true">
+      <span class="size-2 rounded-full bg-muted/40"></span>
+      <span class="size-2 rounded-full bg-muted/40"></span>
+      <span class="size-2 rounded-full bg-muted/40"></span>
+    </div>
+
+    <div
+      role="tablist"
+      aria-label="Arquitecturas de proyectos"
+      class="ml-auto flex items-center gap-1 rounded-xl border border-border bg-bg/50 p-1"
+    >
+      {
+        diagrams.map((diagram) => (
+          <button
+            type="button"
+            role="tab"
+            id={`arch-tab-${diagram.id}`}
+            aria-selected={diagram.isFirst ? "true" : "false"}
+            aria-controls={`arch-panel-${diagram.id}`}
+            tabindex={diagram.isFirst ? 0 : -1}
+            data-arch-tab={diagram.id}
+            class="rounded-lg px-2.5 py-1.5 text-center text-xs font-medium leading-tight text-muted transition-colors hover:text-text aria-selected:bg-surface-2 aria-selected:text-text sm:px-3"
+          >
+            {diagram.tab}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  {
+    diagrams.map((diagram) => (
+      <div
+        id={`arch-panel-${diagram.id}`}
+        role="tabpanel"
+        aria-labelledby={`arch-tab-${diagram.id}`}
+        data-arch-panel={diagram.id}
+        hidden={!diagram.isFirst}
+      >
+        <p class="sr-only">{diagram.titulo}</p>
+
+        <div class="px-2.5 pb-2 pt-3 sm:px-5 sm:pb-2 sm:pt-5">
+          {diagram.variants.map((variant) => (
+            <svg
+              id={`arch-svg-${diagram.id}-${variant.kind}`}
+              viewBox={variant.viewBox}
+              role="img"
+              aria-label="Diagrama de arquitectura del proyecto seleccionado"
+              class={variant.svgClass}
+              data-arch-variant={variant.kind}
+              aria-hidden={variant.defaultHidden ? "true" : undefined}
+            >
+              {variant.edges.map((edge) => (
+                <g
+                  class={`arch-edge-group${edge.active ? " is-active" : ""}`}
+                  data-edge-from={edge.de}
+                  data-edge-to={edge.a}
+                  aria-hidden="true"
+                >
+                  <path class="arch-edge" d={edge.line} />
+                  <path class="arch-edge-arrow" d={edge.arrow} />
+                </g>
+              ))}
+
+              {variant.nodes.map((node) => (
+                <g
+                  role="button"
+                  tabindex={variant.initialTabIndex}
+                  aria-label={node.sub ? `${node.titulo}, ${node.sub}` : node.titulo}
+                  aria-pressed={node.active ? "true" : "false"}
+                  class={`arch-node${node.active ? " is-active" : ""}`}
+                  data-node-id={node.id}
+                  data-node-title={node.titulo}
+                  data-node-detail={node.detalle}
+                  data-node-color={node.color}
+                  transform={`translate(${node.x}, ${node.y})`}
+                  style={`--layer-color: ${node.color};`}
+                >
+                  <rect
+                    class="arch-node-focus"
+                    x={-node.width / 2 - 4}
+                    y={-node.height / 2 - 4}
+                    width={node.width + 8}
+                    height={node.height + 8}
+                    rx={NODE_RADIUS + 4}
+                    aria-hidden="true"
+                  />
+                  <rect
+                    class="arch-node-rect"
+                    x={-node.width / 2}
+                    y={-node.height / 2}
+                    width={node.width}
+                    height={node.height}
+                    rx={NODE_RADIUS}
+                  />
+                  <text
+                    class="arch-node-title"
+                    text-anchor="middle"
+                    x="0"
+                    y={node.titleY}
+                  >{node.titleLines.map((line, lineIndex) => <tspan x="0" dy={lineIndex === 0 ? 0 : node.lineHeight}>{line}</tspan>)}</text>
+                  {node.sub && (
+                    <text
+                      class="arch-node-sub"
+                      text-anchor="middle"
+                      x="0"
+                      y={node.subY}
+                    >{node.sub}</text>
+                  )}
+                </g>
+              ))}
+            </svg>
+          ))}
+        </div>
+
+        <div class="px-4 pb-4 pt-2 sm:px-5 sm:pb-5">
+          <div
+            class="rounded-xl border border-border bg-bg/50 p-4"
+            aria-live="polite"
+            aria-atomic="true"
+            data-arch-detail
+          >
+            <div class="flex items-center gap-2">
+              <span
+                class="size-2 shrink-0 rounded-full"
+                style={`background-color: ${diagram.defaultColor};`}
+                data-detail-dot
+                aria-hidden="true"
+              ></span>
+              <p
+                class="text-sm font-semibold tracking-tight text-text"
+                data-detail-title
+              >
+                {diagram.defaultNode.titulo}
+              </p>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-muted" data-detail-text>
+              {diagram.defaultNode.detalle}
+            </p>
+          </div>
+        </div>
+
+        <div class="border-t border-border px-4 py-3.5 sm:px-5">
+          <ul class="flex flex-wrap gap-1.5" aria-label="Tecnologías">
+            {diagram.chips.map((chip) => (
+              <li class="rounded-lg border border-border bg-surface-2 px-2 py-1 font-mono text-xs leading-snug text-muted">
+                {chip}
+              </li>
+            ))}
+          </ul>
+          <p class="mt-3 text-xs text-muted">Desplegado en Render</p>
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  (() => {
+    const root = document.querySelector<HTMLElement>("[data-architecture-diagram]");
+    if (!root) return;
+
+    const DEFAULT_NODE_ID = "api";
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-arch-panel]"));
+    const tablist = root.querySelector<HTMLElement>('[role="tablist"]');
+    const desktopQuery = window.matchMedia("(min-width: 640px)");
+
+    // La variante oculta queda fuera del árbol de accesibilidad y del orden de tabulación.
+    const syncVariantAccessibility = () => {
+      const desktopActive = desktopQuery.matches;
+
+      root
+        .querySelectorAll<SVGSVGElement>("[data-arch-variant]")
+        .forEach((svg) => {
+          const isDesktop = svg.dataset.archVariant === "desktop";
+          const isActive = isDesktop === desktopActive;
+
+          if (isActive) {
+            svg.removeAttribute("aria-hidden");
+          } else {
+            svg.setAttribute("aria-hidden", "true");
+          }
+
+          svg.querySelectorAll<SVGGElement>(".arch-node").forEach((node) => {
+            node.setAttribute("tabindex", isActive ? "0" : "-1");
+          });
+        });
+    };
+
+    const activateNode = (panel: HTMLElement, requestedNodeId: string) => {
+      const nodes = Array.from(panel.querySelectorAll<SVGGElement>(".arch-node"));
+      if (nodes.length === 0) return;
+
+      const activeNode =
+        nodes.find((node) => node.dataset.nodeId === requestedNodeId) ??
+        nodes.find((node) => node.dataset.nodeId === DEFAULT_NODE_ID) ??
+        nodes[0];
+
+      if (!activeNode) return;
+
+      const activeNodeId = activeNode.dataset.nodeId;
+
+      nodes.forEach((node) => {
+        const isActive = node.dataset.nodeId === activeNodeId;
+
+        node.classList.toggle("is-active", isActive);
+        node.setAttribute("aria-pressed", String(isActive));
+      });
+
+      panel.querySelectorAll<SVGGElement>(".arch-edge-group").forEach((edge) => {
+        const connected =
+          edge.dataset.edgeFrom === activeNodeId || edge.dataset.edgeTo === activeNodeId;
+
+        edge.classList.toggle("is-active", connected);
+      });
+
+      const detailTitle = panel.querySelector<HTMLElement>("[data-detail-title]");
+      const detailText = panel.querySelector<HTMLElement>("[data-detail-text]");
+      const detailDot = panel.querySelector<HTMLElement>("[data-detail-dot]");
+
+      if (detailTitle) detailTitle.textContent = activeNode.dataset.nodeTitle ?? "";
+      if (detailText) detailText.textContent = activeNode.dataset.nodeDetail ?? "";
+      if (detailDot) {
+        detailDot.style.backgroundColor = activeNode.dataset.nodeColor ?? "";
+      }
+    };
+
+    const activateTab = (tabId: string, moveFocus = false) => {
+      tabs.forEach((tab) => {
+        const isSelected = tab.dataset.archTab === tabId;
+
+        tab.setAttribute("aria-selected", String(isSelected));
+        tab.tabIndex = isSelected ? 0 : -1;
+
+        if (isSelected && moveFocus) tab.focus();
+      });
+
+      panels.forEach((panel) => {
+        const isSelected = panel.dataset.archPanel === tabId;
+
+        panel.hidden = !isSelected;
+
+        if (isSelected) activateNode(panel, DEFAULT_NODE_ID);
+      });
+    };
+
+    panels.forEach((panel) => {
+      const nodes = Array.from(panel.querySelectorAll<SVGGElement>(".arch-node"));
+
+      nodes.forEach((node) => {
+        const nodeId = node.dataset.nodeId;
+        if (!nodeId) return;
+
+        const activate = () => activateNode(panel, nodeId);
+
+        node.addEventListener("mouseenter", activate);
+        node.addEventListener("focus", activate);
+        node.addEventListener("click", activate);
+        node.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            activate();
+          }
+        });
+      });
+
+      activateNode(panel, DEFAULT_NODE_ID);
+    });
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const tabId = tab.dataset.archTab;
+        if (tabId) activateTab(tabId);
+      });
+    });
+
+    tablist?.addEventListener("keydown", (event) => {
+      const currentIndex = tabs.indexOf(document.activeElement as HTMLButtonElement);
+      if (currentIndex === -1) return;
+
+      let nextIndex: number | null = null;
+
+      if (event.key === "ArrowRight") {
+        nextIndex = (currentIndex + 1) % tabs.length;
+      } else if (event.key === "ArrowLeft") {
+        nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+      } else if (event.key === "Home") {
+        nextIndex = 0;
+      } else if (event.key === "End") {
+        nextIndex = tabs.length - 1;
+      }
+
+      if (nextIndex === null) return;
+
+      event.preventDefault();
+
+      const nextTabId = tabs[nextIndex]?.dataset.archTab;
+      if (nextTabId) activateTab(nextTabId, true);
+    });
+
+    syncVariantAccessibility();
+    desktopQuery.addEventListener("change", syncVariantAccessibility);
+  })();
+</script>
+
+<style>
+  .arch-node {
+    cursor: pointer;
+    outline: none;
+  }
+
+  .arch-node-rect {
+    fill: var(--color-surface-2);
+    stroke: var(--layer-color);
+    stroke-opacity: 0.4;
+    stroke-width: 1;
+    transition:
+      stroke-opacity 200ms ease,
+      fill 200ms ease;
+  }
+
+  .arch-node:hover .arch-node-rect,
+  .arch-node:focus-visible .arch-node-rect {
+    stroke-opacity: 0.8;
+  }
+
+  .arch-node.is-active .arch-node-rect {
+    fill: color-mix(in srgb, var(--layer-color) 10%, var(--color-surface-2));
+    stroke-opacity: 1;
+  }
+
+  .arch-node-focus {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 1.5;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms ease;
+  }
+
+  .arch-node:focus-visible .arch-node-focus {
+    opacity: 1;
+  }
+
+  .arch-node-title {
+    font-family: var(--font-sans);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    fill: var(--color-text);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .arch-node-sub {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 400;
+    fill: var(--color-muted);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* Variante móvil: 15.5 y 14.5 unidades sobre un viewBox de 360px de ancho
+     rinden ~13.5px y ~12.6px reales en un viewport de 375px. */
+  .arch-svg--mobile .arch-node-title {
+    font-size: 15.5px;
+    letter-spacing: -0.2px;
+  }
+
+  .arch-svg--mobile .arch-node-sub {
+    font-size: 14.5px;
+    letter-spacing: -0.3px;
+  }
+
+  .arch-edge,
+  .arch-edge-arrow {
+    pointer-events: none;
+  }
+
+  .arch-edge {
+    fill: none;
+    stroke: var(--color-muted);
+    stroke-opacity: 0.4;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-dasharray: 4.5 4;
+    animation: arch-flow 1.2s linear infinite;
+    transition:
+      stroke 200ms ease,
+      stroke-opacity 200ms ease;
+  }
+
+  .arch-edge-arrow {
+    fill: var(--color-muted);
+    fill-opacity: 0.4;
+    transition:
+      fill 200ms ease,
+      fill-opacity 200ms ease;
+  }
+
+  .arch-edge-group.is-active .arch-edge {
+    stroke: var(--color-accent);
+    stroke-opacity: 0.95;
+  }
+
+  .arch-edge-group.is-active .arch-edge-arrow {
+    fill: var(--color-accent);
+    fill-opacity: 0.95;
+  }
+
+  @keyframes arch-flow {
+    to {
+      stroke-dashoffset: -17;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arch-edge {
+      animation: none;
+    }
+
+    .arch-node-rect,
+    .arch-node-focus,
+    .arch-edge,
+    .arch-edge-arrow {
+      transition: none;
+    }
+  }
+</style>

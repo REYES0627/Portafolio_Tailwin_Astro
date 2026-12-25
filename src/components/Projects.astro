@@ -1,0 +1,113 @@
+---
+import { Icon } from "astro-icon/components";
+import { projects } from "../data/projects";
+
+const projectCards = projects.map((project, index) => ({
+  ...project,
+  reversed: index % 2 === 1,
+  contentClass: `min-w-0 break-words${index % 2 === 1 ? " lg:order-1" : ""}`,
+  imagePositionClass:
+    (project.imagenPosicion ?? "top") === "center" ? "object-center" : "object-top",
+}));
+---
+
+<section id="proyectos" class="section container-page">
+  <p class="eyebrow">PROYECTOS</p>
+  <h2 class="section-title mt-3 text-3xl sm:text-4xl">Proyectos</h2>
+  <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+    Proyectos reales en uso. Por ser de uso institucional, el código y los despliegues son privados.
+  </p>
+
+  <div class="mt-12 space-y-8 sm:space-y-10">
+    {
+      projectCards.map((project) => (
+        <article class="project-card reveal group grid gap-6 rounded-2xl border border-border bg-surface p-4 transition duration-300 hover:-translate-y-1 hover:border-accent/30 hover:shadow-lg hover:shadow-black/20 sm:p-6 lg:grid-cols-2 lg:items-center lg:gap-8 lg:p-8 xl:gap-10">
+          <div
+            class={`overflow-hidden rounded-xl border border-border bg-surface-2${project.reversed ? " lg:order-2" : ""}`}
+          >
+            <div
+              class="flex items-center gap-1.5 border-b border-border bg-surface-2 px-3.5 py-2.5"
+              aria-hidden="true"
+            >
+              <span class="size-2 rounded-full bg-muted/40"></span>
+              <span class="size-2 rounded-full bg-muted/40"></span>
+              <span class="size-2 rounded-full bg-muted/40"></span>
+              <span class="ml-2 h-5 flex-1 rounded-md border border-border bg-bg/60"></span>
+            </div>
+            <img
+              src={project.imagen}
+              alt={project.imagenAlt}
+              width="1600"
+              height="1000"
+              loading="lazy"
+              decoding="async"
+              class={`aspect-[16/10] w-full object-cover ${project.imagePositionClass}`}
+            />
+          </div>
+
+          <div class={project.contentClass}>
+            <ul class="flex flex-wrap gap-2" aria-label="Etiquetas del proyecto">
+              {project.etiquetas.map((etiqueta) => (
+                <li class="inline-flex max-w-full items-center gap-1.5 rounded-full border border-border bg-surface-2 px-2.5 py-1 font-mono text-xs leading-snug text-muted">
+                  {etiqueta === "Código y despliegue privados" && (
+                    <Icon name="lucide:lock" class="size-3" aria-hidden="true" />
+                  )}
+                  {etiqueta}
+                </li>
+              ))}
+            </ul>
+
+            <h3 class="mt-5 text-2xl font-semibold tracking-tight text-text sm:text-3xl">
+              {project.titulo}
+            </h3>
+
+            <p class="mt-2 text-sm text-muted">
+              {project.rol} · {project.periodo}
+            </p>
+
+            <p class="mt-4 text-base leading-relaxed text-text/85">
+              {project.descripcion}
+            </p>
+
+            <div class="mt-6 space-y-5 border-t border-border pt-5">
+              <div>
+                <h4 class="font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent">
+                  MI APORTE
+                </h4>
+                <p class="mt-2 text-sm leading-relaxed text-muted">{project.aporte}</p>
+              </div>
+
+              <div>
+                <h4 class="font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent">
+                  RETO TÉCNICO
+                </h4>
+                <p class="mt-2 text-sm leading-relaxed text-muted">{project.reto}</p>
+              </div>
+
+              <div>
+                <h4 class="font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent">
+                  STACK
+                </h4>
+                <ul class="mt-2.5 flex flex-wrap gap-1.5" aria-label="Tecnologías del proyecto">
+                  {project.stack.map((tech) => (
+                    <li class="max-w-full break-words rounded-lg border border-border bg-surface-2 px-2 py-1 font-mono text-xs leading-snug text-muted">
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  @media (prefers-reduced-motion: reduce) {
+    .project-card:hover {
+      transform: none;
+    }
+  }
+</style>

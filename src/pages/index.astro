@@ -1,102 +1,16 @@
 ---
-// ============================================
-// PÁGINA DE INICIO
-// ============================================
-// Archivo: src/pages/index.astro
-// Descripción: Página principal del portafolio
-// ============================================
-
 import BaseLayout from "../layouts/BaseLayout.astro";
-import "../styles/index.css";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Projects from "../components/Projects.astro";
+import Skills from "../components/Skills.astro";
+import Contact from "../components/Contact.astro";
 ---
 
-<BaseLayout
-  title="Mi Portafolio - Inicio"
-  splashTitulo="JEAMPIER REYES"
-  splashSubtitulo="Bienvenido a mi portafolio"
-  splashColor="#00f7ff"
->
-  <!-- ============================================
-       SECCIÓN INICIO
-       ============================================ -->
-  <section id="inicio">
-    <h2>¡Hola! Soy Jeampier Reyes Bruno</h2>
-    <p>
-      Soy un estudiante de la Universidad Continental, con una profunda pasión
-      por la tecnología y la música. Mi enfoque está en el desarrollo de
-      aplicaciones, videojuegos y páginas web.
-    </p>
-  </section>
-
-  <!-- ============================================
-       SECCIÓN CARRUSEL
-       ============================================ -->
-  <section id="carrusel">
-    <div class="carrusel-contenedor">
-      <!-- 
-        Usando Tailwind para el borde:
-        - border-4: borde de 4px
-        - border-cyan-400: color cyan (similar a #00f7ff)
-        - rounded-2xl: bordes redondeados
-        - shadow-2xl: sombra grande
-        - shadow-cyan-500/50: sombra con color cyan y 50% opacidad
-      -->
-      <div
-        id="carousel"
-        class="carrusel-limitado border-4 border-cyan-400 rounded-2xl shadow-2xl shadow-cyan-500/50"
-      >
-        <div class="carousel-inner">
-          <!-- Slide 1 - Con brightness de Tailwind -->
-          <div class="carousel-item active">
-            <img
-              src="/img/FRASE1.png"
-              alt="Primera Imagen"
-              class="brightness-110 hover:brightness-125 transition-all duration-300"
-            />
-          </div>
-
-          <!-- Slide 2 - Con brightness de Tailwind -->
-          <div class="carousel-item">
-            <img
-              src="/img/Proyectos_carrusel.png"
-              alt="Segunda Imagen"
-              class="brightness-110 hover:brightness-125 transition-all duration-300"
-            />
-          </div>
-
-          <!-- Slide 3 - Con brightness de Tailwind -->
-          <div class="carousel-item">
-            <img
-              src="/img/Habilidades.png"
-              alt="Tercera Imagen"
-              class="brightness-110 hover:brightness-125 transition-all duration-300"
-            />
-          </div>
-        </div>
-
-        <!-- Botones de control (SIN onclick - el JS está separado) -->
-        <button class="carousel-prev" aria-label="Slide anterior" id="prevBtn">
-          ‹
-        </button>
-
-        <button class="carousel-next" aria-label="Slide siguiente" id="nextBtn">
-          ›
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================
-       SCRIPT DEL CARRUSEL
-       ============================================
-       El JavaScript está en archivo separado
-       ============================================ -->
-  <script src="/src/scripts/carrusel.js"></script>
-
-  <!-- ============================================
-       SCRIPT DE PARTÍCULAS DEL CURSOR
-       ============================================
-       Efecto de partículas al mover el mouse
-       ============================================ -->
-  <script src="/src/scripts/cursor-particles.js"></script>
+<BaseLayout>
+  <Hero />
+  <About />
+  <Projects />
+  <Skills />
+  <Contact />
 </BaseLayout>

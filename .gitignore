@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# respaldo local de capturas originales de proyectos
+_capturas-originales/
