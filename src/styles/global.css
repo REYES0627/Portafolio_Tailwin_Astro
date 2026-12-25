@@ -48,7 +48,7 @@
   }
 
   section[id] {
-    scroll-margin-top: 5.5rem;
+    scroll-margin-top: 2rem;
   }
 
   :focus-visible {
@@ -68,7 +68,7 @@
   }
 
   .section {
-    @apply py-20 sm:py-28;
+    @apply py-14 sm:py-20;
   }
 
   .eyebrow {

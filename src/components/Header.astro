@@ -189,6 +189,18 @@ const navLinkBase =
         { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
       );
 
+      // Al hacer clic en un enlace, resalta el destino de inmediato; el observer
+      // confirma el enlace activo cuando termina el desplazamiento.
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          const targetId = link.getAttribute("href")?.slice(1);
+          if (!targetId || !sectionIds.includes(targetId)) return;
+
+          currentId = targetId;
+          setActiveLink(targetId);
+        });
+      });
+
       const lastSectionId = sectionIds[sectionIds.length - 1];
 
       const syncActiveAtBottom = () => {

@@ -6,6 +6,7 @@ export interface Project {
   periodo: string;
   imagen: string;
   imagenAlt: string;
+  imagenPosicion?: "top" | "center";
   descripcion: string;
   aporte: string;
   reto: string;
@@ -23,7 +24,7 @@ export const projects: Project[] = [
     ],
     rol: "Desarrollador / Analista Funcional",
     periodo: "Inicios 2025 – Diciembre 2026",
-    imagen: "/img/proyectos/convalidaciones.png",
+    imagen: "/img/proyectos/convalidaciones.webp",
     imagenAlt: "Captura del Sistema de Convalidaciones Académicas",
     descripcion:
       "Sistema web desarrollado para apoyar la gestión y seguimiento de solicitudes de convalidación académica utilizado por personal administrativo de la universidad.",
@@ -52,7 +53,7 @@ export const projects: Project[] = [
     ],
     rol: "Desarrollador Web Full Stack",
     periodo: "Septiembre 2026 – Diciembre 2026",
-    imagen: "/img/proyectos/cronicas.png",
+    imagen: "/img/proyectos/cronicas.webp",
     imagenAlt: "Captura de la aplicación Crónicas de Resistencia",
     descripcion:
       "Aplicación web interactiva tipo juego de preguntas y respuestas creada como iniciativa de innovación educativa para fomentar la participación de estudiantes en un colegio público.",
